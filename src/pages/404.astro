@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Page Not Found | AdmitIndex"
+  description="The page you are looking for is not in the AdmitIndex archive. Browse the college directory or return to the admissions calculator."
+  canonical="/404/"
+  noindex
+>
+  <div class="container-editorial py-16 md:py-24">
+    <div class="mx-auto max-w-2xl text-center">
+      <p class="eyebrow">404 · Not in the archive</p>
+      <h1 class="display mt-4 text-[clamp(2.8rem,6vw,5rem)]">This page is not in the index.</h1>
+      <p class="mx-auto mt-5 max-w-lg text-sm leading-relaxed text-ink-2 md:text-base">
+        The link may be out of date, or the college profile may have moved. Try the directory, a state archive, or the
+        admissions calculator.
+      </p>
+      <div class="mt-7 flex flex-wrap justify-center gap-2.5">
+        <a class="btn-primary" href="/">Return home</a>
+        <a class="btn-ghost" href="/colleges/">College directory</a>
+        <a class="btn-ghost" href="/states/">By state</a>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

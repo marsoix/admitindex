@@ -1,0 +1,38 @@
+{
+  "name": "admitindex",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "AdmitIndex — U.S. College Admissions Data Archive & Chance Calculator",
+  "homepage": "https://admitindex.online",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "npm run fetch-data:if-missing && node scripts/build-search-index.mjs && astro build",
+    "preview": "astro preview",
+    "fetch-data": "node scripts/fetch-colleges.mjs",
+    "fetch-data:if-missing": "node scripts/fetch-colleges.mjs --if-missing",
+    "build:search-index": "node scripts/build-search-index.mjs",
+    "check": "astro check"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@astrojs/react": "^7.1.10",
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource-variable/inter": "^5.3.2",
+    "@fontsource-variable/newsreader": "^5.3.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.5.1",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "tailwindcss": "^4.3.5"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "adm-zip": "^0.5.18",
+    "csv-parse": "^5.6.0",
+    "typescript": "^5.9.0"
+  }
+}

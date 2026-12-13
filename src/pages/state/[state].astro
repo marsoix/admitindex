@@ -1,0 +1,235 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import collegesData from '../../data/colleges.json';
+import metaData from '../../data/colleges.meta.json';
+import type { CollegeMeta, CollegeRecord, StateSummary } from '../../lib/types';
+import { statePath } from '../../lib/states';
+import {
+  formatCurrency,
+  formatGpaRange,
+  formatNumber,
+  formatPercent,
+  formatScoreRange,
+  selectivityLabel,
+} from '../../lib/format';
+
+export function getStaticPaths() {
+  const meta = metaData as CollegeMeta;
+  const colleges = collegesData as CollegeRecord[];
+  return meta.states.map((state) => ({
+    params: { state: state.code.toLowerCase() },
+    props: {
+      state,
+      colleges: colleges.filter((college) => college.state === state.code),
+    },
+  }));
+}
+
+interface Props {
+  state: StateSummary;
+  colleges: CollegeRecord[];
+}
+
+const { state, colleges } = Astro.props;
+const canonical = statePath(state.code);
+const dataYear = (metaData as CollegeMeta).dataYear ?? 2024;
+const sorted = [...colleges].sort((a, b) => {
+  const arA = a.acceptanceRate ?? 101;
+  const arB = b.acceptanceRate ?? 101;
+  if (arA !== arB) return arA - arB;
+  return a.name.localeCompare(b.name, 'en', { sensitivity: 'base' });
+});
+
+const withAcceptance = colleges.filter((college) => college.acceptanceRate !== null);
+const avgAcceptance = withAcceptance.length
+  ? withAcceptance.reduce((sum, college) => sum + (college.acceptanceRate ?? 0), 0) / withAcceptance.length
+  : null;
+const publicCount = colleges.filter((college) => college.type === 'public').length;
+const privateCount = colleges.length - publicCount;
+const mostSelective = sorted.find((college) => college.acceptanceRate !== null) ?? sorted[0];
+
+const title = `Colleges in ${state.name} (${state.code}) — Acceptance Rates & SAT Scores | AdmitIndex`;
+const description = `Explore ${formatNumber(state.count)} colleges in ${state.name}. Compare acceptance rates, SAT/ACT middle 50%, GPA profiles, and costs, with an admission chance calculator for every campus.`;
+
+const baseUrl = Astro.site ?? new URL('https://admitindex.online');
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'CollectionPage',
+      '@id': new URL(canonical, baseUrl).href,
+      url: new URL(canonical, baseUrl).href,
+      name: `Colleges in ${state.name}`,
+      description,
+      inLanguage: 'en-US',
+      isPartOf: { '@id': 'https://admitindex.online/#website' },
+      mainEntity: {
+        '@type': 'ItemList',
+        numberOfItems: colleges.length,
+        itemListElement: sorted.map((college, index) => ({
+          '@type': 'ListItem',
+          position: index + 1,
+          name: college.name,
+          url: new URL(`/college/${college.slug}/`, baseUrl).href,
+        })),
+      },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://admitindex.online/' },
+        { '@type': 'ListItem', position: 2, name: 'States', item: 'https://admitindex.online/states/' },
+        { '@type': 'ListItem', position: 3, name: state.name, item: new URL(canonical, baseUrl).href },
+      ],
+    },
+  ],
+};
+---
+
+<BaseLayout title={title} description={description} canonical={canonical} type="website" jsonLd={jsonLd}>
+  <div class="container-editorial">
+    <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-1.5 py-4 text-[0.68rem] text-ink-3">
+      <a class="hover:text-forest hover:underline" href="/">Home</a>
+      <span aria-hidden="true">/</span>
+      <a class="hover:text-forest hover:underline" href="/states/">States</a>
+      <span aria-hidden="true">/</span>
+      <span class="text-ink-2" aria-current="page">{state.name}</span>
+    </nav>
+
+    <header class="border-b border-line pb-8 pt-3 md:pt-5">
+      <div class="grid gap-8 lg:grid-cols-[1.3fr_0.7fr] lg:gap-12">
+        <div>
+          <p class="eyebrow">State archive · {state.code}</p>
+          <h1 class="display mt-4 text-[clamp(2.6rem,5.5vw,4.6rem)]">Colleges in {state.name}</h1>
+          <p class="mt-4 max-w-2xl text-sm leading-relaxed text-ink-2 md:text-base">
+            {formatNumber(state.count)} four-year colleges, compared on acceptance rate, test scores, GPA profile, and
+            cost. Select any campus for its full admissions profile and a chance calculator preloaded with its reported
+            midpoints.
+          </p>
+          <div class="mt-5 flex flex-wrap gap-2.5">
+            <a class="btn-primary" href="/#calculator">Build your college list</a>
+            <a class="btn-ghost" href="/states/">All states & territories</a>
+          </div>
+        </div>
+
+        <aside class="border-t border-line pt-5 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
+          <p class="eyebrow">State snapshot</p>
+          <dl class="mt-3 divide-y divide-line border-y border-line">
+            <div class="flex items-baseline justify-between gap-4 py-2.5">
+              <dt class="text-xs text-ink-2">Colleges</dt>
+              <dd class="stat-number text-xl text-ink">{formatNumber(state.count)}</dd>
+            </div>
+            <div class="flex items-baseline justify-between gap-4 py-2.5">
+              <dt class="text-xs text-ink-2">Average acceptance</dt>
+              <dd class="stat-number text-xl text-forest">{formatPercent(avgAcceptance)}</dd>
+            </div>
+            <div class="flex items-baseline justify-between gap-4 py-2.5">
+              <dt class="text-xs text-ink-2">Average SAT 25–75</dt>
+              <dd class="stat-number text-xl text-ink">
+                {state.avgSat25 !== null && state.avgSat75 !== null
+                  ? `${formatNumber(Math.round(state.avgSat25))}–${formatNumber(Math.round(state.avgSat75))}`
+                  : 'Varies'}
+              </dd>
+            </div>
+            <div class="flex items-baseline justify-between gap-4 py-2.5">
+              <dt class="text-xs text-ink-2">Public / private</dt>
+              <dd class="stat-number text-xl text-ink">{publicCount} / {privateCount}</dd>
+            </div>
+          </dl>
+          {mostSelective && (
+            <p class="mt-4 text-[0.68rem] leading-relaxed text-ink-3">
+              Most selective in the archive:{' '}
+              <a class="font-semibold text-forest underline decoration-forest/40 underline-offset-2" href={`/college/${mostSelective.slug}/`}>
+                {mostSelective.name}
+              </a>{' '}
+              at {formatPercent(mostSelective.acceptanceRate)}.
+            </p>
+          )}
+        </aside>
+      </div>
+    </header>
+
+    <section class="py-9 md:py-12" aria-labelledby="state-colleges-heading">
+      <div class="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+        <div>
+          <p class="eyebrow">Full list</p>
+          <h2 id="state-colleges-heading" class="h2-editorial mt-2">Every college in {state.name}</h2>
+        </div>
+        <p class="text-[0.68rem] text-ink-3">
+          Sorted by acceptance rate · most selective first
+        </p>
+      </div>
+
+      <div class="mt-5 overflow-x-auto border-y border-line">
+        <table class="table-editorial min-w-[54rem]">
+          <thead>
+            <tr>
+              <th scope="col">College</th>
+              <th scope="col">City</th>
+              <th scope="col">Type</th>
+              <th scope="col">Acceptance</th>
+              <th scope="col">SAT middle 50%</th>
+              <th scope="col">ACT middle 50%</th>
+              <th scope="col">GPA profile</th>
+              <th scope="col">Cost</th>
+            </tr>
+          </thead>
+          <tbody>
+            {sorted.map((college) => (
+              <tr>
+                <td>
+                  <a class="font-medium text-ink no-underline hover:text-forest hover:underline" href={`/college/${college.slug}/`}>
+                    {college.name}
+                  </a>
+                  <span class="mt-0.5 block text-[0.62rem] text-ink-3">{selectivityLabel(college.acceptanceRate)}</span>
+                </td>
+                <td class="text-ink-2">{college.city ?? '—'}</td>
+                <td class="capitalize text-ink-2">{college.type}</td>
+                <td class="tabular font-semibold text-ink">{formatPercent(college.acceptanceRate)}</td>
+                <td class="tabular text-ink-2">{formatScoreRange(college.sat25, college.sat75, 'Not reported')}</td>
+                <td class="tabular text-ink-2">{formatScoreRange(college.act25, college.act75, 'Not reported')}</td>
+                <td class="tabular text-ink-2">{formatGpaRange(college.gpaLow, college.gpaHigh, 'Not reported')}</td>
+                <td class="tabular text-ink-2">{formatCurrency(college.costOfAttendance)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <p class="mt-3 text-[0.68rem] leading-relaxed text-ink-3">
+        Federal data year {dataYear} · IPEDS / College Scorecard. “Not reported” indicates the source did not publish a
+        comparable value. Acceptance rates and test ranges can change each cycle.
+      </p>
+    </section>
+
+    <section class="border-t border-line py-8 md:py-10">
+      <div class="grid gap-5 md:grid-cols-3">
+        <div>
+          <p class="eyebrow">Next step</p>
+          <p class="mt-2 font-serif text-xl leading-snug text-ink">Compare your profile with {state.name} colleges.</p>
+          <a class="btn-primary mt-3" href="/#calculator">Open the calculator</a>
+        </div>
+        <div>
+          <p class="eyebrow">Methodology</p>
+          <p class="mt-2 text-sm leading-relaxed text-ink-2">
+            Estimates blend acceptance rate with GPA and test-score position. Learn exactly what the model does and
+            does not claim.
+          </p>
+          <a class="mt-2 inline-block text-[0.7rem] font-semibold text-forest underline decoration-forest/40 underline-offset-2" href="/methodology/">
+            Read the methodology →
+          </a>
+        </div>
+        <div>
+          <p class="eyebrow">Nearby</p>
+          <p class="mt-2 text-sm leading-relaxed text-ink-2">
+            Browse every state and territory in the archive, or jump to the full A–Z college directory.
+          </p>
+          <div class="mt-2 flex flex-wrap gap-x-4 gap-y-1.5 text-[0.7rem]">
+            <a class="font-semibold text-forest underline decoration-forest/40 underline-offset-2" href="/states/">All states →</a>
+            <a class="font-semibold text-forest underline decoration-forest/40 underline-offset-2" href="/colleges/">Directory →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

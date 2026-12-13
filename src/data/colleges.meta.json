@@ -1,0 +1,470 @@
+{
+  "generatedAt": "2026-12-13T13:46:45.973Z",
+  "source": "U.S. Department of Education, College Scorecard / IPEDS (2025-26 release)",
+  "release": "2025-26",
+  "dataYear": 2024,
+  "sourceTotal": 6272,
+  "apiTotal": 0,
+  "count": 1660,
+  "states": [
+    {
+      "code": "AL",
+      "name": "Alabama",
+      "count": 24,
+      "avgAcceptanceRate": 72.1,
+      "avgSat25": 1022.4,
+      "avgSat75": 1241.5
+    },
+    {
+      "code": "AK",
+      "name": "Alaska",
+      "count": 2,
+      "avgAcceptanceRate": 79.9,
+      "avgSat25": null,
+      "avgSat75": null
+    },
+    {
+      "code": "AZ",
+      "name": "Arizona",
+      "count": 14,
+      "avgAcceptanceRate": 87.1,
+      "avgSat25": 1034,
+      "avgSat75": 1265.8
+    },
+    {
+      "code": "AR",
+      "name": "Arkansas",
+      "count": 17,
+      "avgAcceptanceRate": 71.2,
+      "avgSat25": 975.8,
+      "avgSat75": 1203.2
+    },
+    {
+      "code": "CA",
+      "name": "California",
+      "count": 109,
+      "avgAcceptanceRate": 64.5,
+      "avgSat25": 1245.6,
+      "avgSat75": 1419.4
+    },
+    {
+      "code": "CO",
+      "name": "Colorado",
+      "count": 19,
+      "avgAcceptanceRate": 80.2,
+      "avgSat25": 1098.6,
+      "avgSat75": 1308.6
+    },
+    {
+      "code": "CT",
+      "name": "Connecticut",
+      "count": 24,
+      "avgAcceptanceRate": 66.1,
+      "avgSat25": 1123.5,
+      "avgSat75": 1325.8
+    },
+    {
+      "code": "DE",
+      "name": "Delaware",
+      "count": 3,
+      "avgAcceptanceRate": 67.2,
+      "avgSat25": 995,
+      "avgSat75": 1195
+    },
+    {
+      "code": "DC",
+      "name": "District of Columbia",
+      "count": 7,
+      "avgAcceptanceRate": 57.7,
+      "avgSat25": 1178,
+      "avgSat75": 1370.4
+    },
+    {
+      "code": "FL",
+      "name": "Florida",
+      "count": 54,
+      "avgAcceptanceRate": 66.7,
+      "avgSat25": 1074.9,
+      "avgSat75": 1269
+    },
+    {
+      "code": "GA",
+      "name": "Georgia",
+      "count": 49,
+      "avgAcceptanceRate": 71.7,
+      "avgSat25": 1021.5,
+      "avgSat75": 1223.4
+    },
+    {
+      "code": "HI",
+      "name": "Hawaii",
+      "count": 6,
+      "avgAcceptanceRate": 77.8,
+      "avgSat25": 980.8,
+      "avgSat75": 1201.8
+    },
+    {
+      "code": "ID",
+      "name": "Idaho",
+      "count": 7,
+      "avgAcceptanceRate": 77.7,
+      "avgSat25": 1038,
+      "avgSat75": 1261.6
+    },
+    {
+      "code": "IL",
+      "name": "Illinois",
+      "count": 53,
+      "avgAcceptanceRate": 72,
+      "avgSat25": 1028.8,
+      "avgSat75": 1266.1
+    },
+    {
+      "code": "IN",
+      "name": "Indiana",
+      "count": 48,
+      "avgAcceptanceRate": 77.9,
+      "avgSat25": 1043.2,
+      "avgSat75": 1256.5
+    },
+    {
+      "code": "IA",
+      "name": "Iowa",
+      "count": 30,
+      "avgAcceptanceRate": 77.8,
+      "avgSat25": 1053.8,
+      "avgSat75": 1274.2
+    },
+    {
+      "code": "KS",
+      "name": "Kansas",
+      "count": 26,
+      "avgAcceptanceRate": 79.2,
+      "avgSat25": 957.1,
+      "avgSat75": 1172.8
+    },
+    {
+      "code": "KY",
+      "name": "Kentucky",
+      "count": 26,
+      "avgAcceptanceRate": 76.8,
+      "avgSat25": 986.1,
+      "avgSat75": 1196.6
+    },
+    {
+      "code": "LA",
+      "name": "Louisiana",
+      "count": 25,
+      "avgAcceptanceRate": 72.7,
+      "avgSat25": 1006.6,
+      "avgSat75": 1215.2
+    },
+    {
+      "code": "ME",
+      "name": "Maine",
+      "count": 15,
+      "avgAcceptanceRate": 70,
+      "avgSat25": 1188.3,
+      "avgSat75": 1360
+    },
+    {
+      "code": "MD",
+      "name": "Maryland",
+      "count": 27,
+      "avgAcceptanceRate": 68.6,
+      "avgSat25": 1105.1,
+      "avgSat75": 1322.6
+    },
+    {
+      "code": "MA",
+      "name": "Massachusetts",
+      "count": 62,
+      "avgAcceptanceRate": 59.8,
+      "avgSat25": 1245.7,
+      "avgSat75": 1406
+    },
+    {
+      "code": "MI",
+      "name": "Michigan",
+      "count": 42,
+      "avgAcceptanceRate": 76.5,
+      "avgSat25": 1034.8,
+      "avgSat75": 1261.2
+    },
+    {
+      "code": "MN",
+      "name": "Minnesota",
+      "count": 37,
+      "avgAcceptanceRate": 72.2,
+      "avgSat25": 1125.9,
+      "avgSat75": 1346
+    },
+    {
+      "code": "MS",
+      "name": "Mississippi",
+      "count": 15,
+      "avgAcceptanceRate": 71.6,
+      "avgSat25": 948.8,
+      "avgSat75": 1195.8
+    },
+    {
+      "code": "MO",
+      "name": "Missouri",
+      "count": 48,
+      "avgAcceptanceRate": 74.9,
+      "avgSat25": 1061,
+      "avgSat75": 1271.2
+    },
+    {
+      "code": "MT",
+      "name": "Montana",
+      "count": 7,
+      "avgAcceptanceRate": 80,
+      "avgSat25": 1012,
+      "avgSat75": 1244.5
+    },
+    {
+      "code": "NE",
+      "name": "Nebraska",
+      "count": 15,
+      "avgAcceptanceRate": 77.4,
+      "avgSat25": 1018.2,
+      "avgSat75": 1242.2
+    },
+    {
+      "code": "NV",
+      "name": "Nevada",
+      "count": 5,
+      "avgAcceptanceRate": 86.6,
+      "avgSat25": 1035,
+      "avgSat75": 1265
+    },
+    {
+      "code": "NH",
+      "name": "New Hampshire",
+      "count": 12,
+      "avgAcceptanceRate": 80.5,
+      "avgSat25": 1130.8,
+      "avgSat75": 1311.8
+    },
+    {
+      "code": "NJ",
+      "name": "New Jersey",
+      "count": 37,
+      "avgAcceptanceRate": 73.4,
+      "avgSat25": 1150.2,
+      "avgSat75": 1350.8
+    },
+    {
+      "code": "NM",
+      "name": "New Mexico",
+      "count": 6,
+      "avgAcceptanceRate": 78.5,
+      "avgSat25": 992,
+      "avgSat75": 1222
+    },
+    {
+      "code": "NY",
+      "name": "New York",
+      "count": 146,
+      "avgAcceptanceRate": 67.3,
+      "avgSat25": 1153.4,
+      "avgSat75": 1354.1
+    },
+    {
+      "code": "NC",
+      "name": "North Carolina",
+      "count": 56,
+      "avgAcceptanceRate": 67.9,
+      "avgSat25": 1080,
+      "avgSat75": 1282.5
+    },
+    {
+      "code": "ND",
+      "name": "North Dakota",
+      "count": 8,
+      "avgAcceptanceRate": 70.2,
+      "avgSat25": 956.7,
+      "avgSat75": 1183.3
+    },
+    {
+      "code": "OH",
+      "name": "Ohio",
+      "count": 90,
+      "avgAcceptanceRate": 74.5,
+      "avgSat25": 1063.2,
+      "avgSat75": 1282.6
+    },
+    {
+      "code": "OK",
+      "name": "Oklahoma",
+      "count": 17,
+      "avgAcceptanceRate": 74.8,
+      "avgSat25": 1024.3,
+      "avgSat75": 1245.7
+    },
+    {
+      "code": "OR",
+      "name": "Oregon",
+      "count": 22,
+      "avgAcceptanceRate": 79.4,
+      "avgSat25": 1119.2,
+      "avgSat75": 1362
+    },
+    {
+      "code": "PA",
+      "name": "Pennsylvania",
+      "count": 113,
+      "avgAcceptanceRate": 75.4,
+      "avgSat25": 1109.8,
+      "avgSat75": 1302.2
+    },
+    {
+      "code": "PR",
+      "name": "Puerto Rico",
+      "count": 35,
+      "avgAcceptanceRate": 65.2,
+      "avgSat25": 909.5,
+      "avgSat75": 1128.3
+    },
+    {
+      "code": "RI",
+      "name": "Rhode Island",
+      "count": 11,
+      "avgAcceptanceRate": 64.2,
+      "avgSat25": 1158.4,
+      "avgSat75": 1336.7
+    },
+    {
+      "code": "SC",
+      "name": "South Carolina",
+      "count": 30,
+      "avgAcceptanceRate": 71.4,
+      "avgSat25": 1064.1,
+      "avgSat75": 1257.7
+    },
+    {
+      "code": "SD",
+      "name": "South Dakota",
+      "count": 10,
+      "avgAcceptanceRate": 82.1,
+      "avgSat25": 1087.1,
+      "avgSat75": 1285.7
+    },
+    {
+      "code": "TN",
+      "name": "Tennessee",
+      "count": 36,
+      "avgAcceptanceRate": 70.4,
+      "avgSat25": 1049.4,
+      "avgSat75": 1267.7
+    },
+    {
+      "code": "TX",
+      "name": "Texas",
+      "count": 75,
+      "avgAcceptanceRate": 75.9,
+      "avgSat25": 999.2,
+      "avgSat75": 1218
+    },
+    {
+      "code": "VI",
+      "name": "U.S. Virgin Islands",
+      "count": 1,
+      "avgAcceptanceRate": 99,
+      "avgSat25": 783,
+      "avgSat75": 1030
+    },
+    {
+      "code": "UT",
+      "name": "Utah",
+      "count": 9,
+      "avgAcceptanceRate": 81,
+      "avgSat25": 1094,
+      "avgSat75": 1303
+    },
+    {
+      "code": "VT",
+      "name": "Vermont",
+      "count": 8,
+      "avgAcceptanceRate": 61.7,
+      "avgSat25": 1237.7,
+      "avgSat75": 1395.5
+    },
+    {
+      "code": "VA",
+      "name": "Virginia",
+      "count": 46,
+      "avgAcceptanceRate": 71.2,
+      "avgSat25": 1081.5,
+      "avgSat75": 1277.1
+    },
+    {
+      "code": "WA",
+      "name": "Washington",
+      "count": 21,
+      "avgAcceptanceRate": 76.5,
+      "avgSat25": 1127.3,
+      "avgSat75": 1353
+    },
+    {
+      "code": "WV",
+      "name": "West Virginia",
+      "count": 16,
+      "avgAcceptanceRate": 83.4,
+      "avgSat25": 873.5,
+      "avgSat75": 1118.1
+    },
+    {
+      "code": "WI",
+      "name": "Wisconsin",
+      "count": 37,
+      "avgAcceptanceRate": 80,
+      "avgSat25": 1104.8,
+      "avgSat75": 1338.9
+    },
+    {
+      "code": "WY",
+      "name": "Wyoming",
+      "count": 2,
+      "avgAcceptanceRate": 98.5,
+      "avgSat25": null,
+      "avgSat75": null
+    }
+  ],
+  "fields": [
+    "slug",
+    "name",
+    "city",
+    "state",
+    "stateName",
+    "type",
+    "acceptanceRate",
+    "sat25",
+    "sat75",
+    "satSource",
+    "act25",
+    "act75",
+    "actSource",
+    "gpaLow",
+    "gpaMid",
+    "gpaHigh",
+    "gpaProfile",
+    "testPolicy",
+    "applied",
+    "admitted",
+    "enrolled",
+    "yieldPercent",
+    "undergrads",
+    "costOfAttendance",
+    "netPriceAfterAid",
+    "graduationRate",
+    "medianEarnings",
+    "setting",
+    "officialSite",
+    "dataYear",
+    "source",
+    "scorecardUrl",
+    "collegeCalcUrl"
+  ]
+}

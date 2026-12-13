@@ -1,0 +1,93 @@
+---
+import '@fontsource-variable/newsreader/standard.css';
+import '@fontsource-variable/inter';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import SEO from '../components/SEO.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  canonical?: string;
+  image?: string;
+  type?: 'website' | 'article' | 'profile';
+  jsonLd?: unknown;
+  noindex?: boolean;
+  bodyClass?: string;
+}
+
+const { title, description, canonical, image, type, jsonLd, noindex, bodyClass = '' } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en-US" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>
+      (() => {
+        try {
+          if (localStorage.getItem('admitindex-theme') === 'dark') {
+            document.documentElement.dataset.theme = 'dark';
+          }
+        } catch {}
+      })();
+    </script>
+    <SEO
+      title={title}
+      description={description}
+      canonical={canonical}
+      image={image}
+      type={type}
+      jsonLd={jsonLd}
+      noindex={noindex}
+    />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+  </head>
+  <body class={bodyClass}>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+
+    <script is:inline>
+      (() => {
+        const root = document.documentElement;
+        const buttons = Array.from(document.querySelectorAll('[data-theme-toggle]'));
+
+        const sync = () => {
+          const isDark = root.dataset.theme === 'dark';
+          buttons.forEach((button) => {
+            button.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+            button.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+            button.setAttribute('title', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+          });
+        };
+
+        sync();
+
+        buttons.forEach((button) => {
+          button.addEventListener('click', () => {
+            const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+            root.dataset.theme = next;
+            try {
+              localStorage.setItem('admitindex-theme', next);
+            } catch {}
+            sync();
+          });
+        });
+
+        window.addEventListener('storage', (event) => {
+          if (event.key !== 'admitindex-theme') return;
+          root.dataset.theme = event.newValue === 'dark' ? 'dark' : 'light';
+          sync();
+        });
+      })();
+    </script>
+  </body>
+</html>

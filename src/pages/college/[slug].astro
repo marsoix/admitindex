@@ -1,0 +1,488 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AmazonPicks from '../../components/AmazonPicks.astro';
+import CollegeSimulator from '../../components/react/CollegeSimulator';
+import collegesData from '../../data/colleges.json';
+import metaData from '../../data/colleges.meta.json';
+import type { CollegeIndexItem, CollegeMeta, CollegeRecord } from '../../lib/types';
+import { statePath } from '../../lib/states';
+import {
+  formatCurrency,
+  formatGpa,
+  formatGpaRange,
+  formatNumber,
+  formatPercent,
+  formatRatio,
+  formatScoreRange,
+  testPolicyLabel,
+  titleCase,
+} from '../../lib/format';
+
+export function getStaticPaths() {
+  const colleges = collegesData as CollegeRecord[];
+  return colleges.map((college) => ({
+    params: { slug: college.slug },
+    props: { college },
+  }));
+}
+
+interface Props {
+  college: CollegeRecord;
+}
+
+const { college } = Astro.props;
+const colleges = collegesData as CollegeRecord[];
+const meta = metaData as CollegeMeta;
+const canonical = `/college/${college.slug}/`;
+const updated = meta.generatedAt.slice(0, 10);
+
+const sameState = colleges
+  .filter((candidate) => candidate.state === college.state && candidate.slug !== college.slug)
+  .sort((a, b) => {
+    const diffA = Math.abs((a.acceptanceRate ?? 50) - (college.acceptanceRate ?? 50));
+    const diffB = Math.abs((b.acceptanceRate ?? 50) - (college.acceptanceRate ?? 50));
+    return diffA - diffB || a.name.localeCompare(b.name);
+  });
+
+const stateSlugs = new Set(sameState.map((candidate) => candidate.slug));
+const peers = colleges
+  .filter((candidate) => candidate.slug !== college.slug && !stateSlugs.has(candidate.slug))
+  .sort((a, b) => {
+    const typeA = a.type === college.type ? 0 : 1;
+    const typeB = b.type === college.type ? 0 : 1;
+    if (typeA !== typeB) return typeA - typeB;
+    const diffA = Math.abs((a.acceptanceRate ?? 50) - (college.acceptanceRate ?? 50));
+    const diffB = Math.abs((b.acceptanceRate ?? 50) - (college.acceptanceRate ?? 50));
+    return diffA - diffB || a.name.localeCompare(b.name);
+  });
+
+const inStatePicks = sameState.slice(0, 3);
+const peerPicks = peers.slice(0, 6 - inStatePicks.length);
+const related = [
+  ...inStatePicks.map((item) => ({ college: item, inState: true })),
+  ...peerPicks.map((item) => ({ college: item, inState: false })),
+];
+
+const stateCount = meta.states.find((state) => state.code === college.state)?.count ?? sameState.length + 1;
+const acceptanceText = formatPercent(college.acceptanceRate);
+const location = [college.city, college.stateName].filter(Boolean).join(', ');
+
+const title = `${college.name} Acceptance Rate, SAT/ACT Scores & Admission Calculator | AdmitIndex`;
+const description = `${college.name}${college.city ? ` in ${college.city}, ${college.stateName}` : ` in ${college.stateName}`} has a ${acceptanceText} acceptance rate. Explore SAT/ACT middle 50%, GPA profile, cost, and estimate your admission chances.`;
+
+const faqs = [
+  {
+    question: `What is the acceptance rate at ${college.name}?`,
+    answer:
+      college.acceptanceRate !== null
+        ? `${college.name} admitted approximately ${acceptanceText} of applicants in the archive's most recent federal data year${college.applied && college.admitted ? ` — roughly ${formatNumber(college.admitted)} of ${formatNumber(college.applied)} applicants` : ''}. Acceptance rates vary by residency, major, and application round.`
+        : `${college.name} does not have a comparable acceptance rate reported in the current federal archive. Confirm the latest figure with the college's admissions office.`,
+  },
+  {
+    question: `What SAT and ACT scores do I need for ${college.name}?`,
+    answer:
+      college.sat25 !== null || college.sat75 !== null || college.act25 !== null || college.act75 !== null
+        ? `The reported middle 50% of admitted students scored ${formatScoreRange(college.sat25, college.sat75, 'not reported')} on the SAT and ${formatScoreRange(college.act25, college.act75, 'not reported')} on the ACT. Scores outside these ranges are still considered in a holistic review.`
+        : `${college.name} does not report a middle 50% SAT or ACT range in the current federal dataset. Its reported test policy is ${testPolicyLabel(college.testPolicy).toLowerCase()}.`,
+  },
+  {
+    question: `What GPA do I need for ${college.name}?`,
+    answer:
+      college.gpaMid !== null || college.gpaLow !== null || college.gpaHigh !== null
+        ? `The archive's modeled GPA profile for ${college.name} is ${formatGpaRange(college.gpaLow, college.gpaHigh, formatGpa(college.gpaMid))} on a 4.0 scale, with a planning midpoint near ${formatGpa(college.gpaMid)}. AdmitIndex derives this profile from the college's selectivity and reported test scores; it is not a published institutional cutoff.`
+        : `${college.name} does not report a GPA profile in the current archive. Review the college's common data set or contact admissions for the latest admitted-student averages.`,
+  },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'EducationalOrganization',
+      '@id': `${new URL(canonical, Astro.site ?? 'https://admitindex.online').href}#organization`,
+      name: college.name,
+      url: new URL(canonical, Astro.site ?? 'https://admitindex.online').href,
+      sameAs: college.officialSite ?? undefined,
+      description: `${college.name} is a ${college.type} institution in ${location}. Acceptance rate: ${acceptanceText}.`,
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: college.city ?? undefined,
+        addressRegion: college.state,
+        addressCountry: 'US',
+      },
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${new URL(canonical, Astro.site ?? 'https://admitindex.online').href}#faq`,
+      mainEntity: faqs.map((faq) => ({
+        '@type': 'Question',
+        name: faq.question,
+        acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+      })),
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${new URL(canonical, Astro.site ?? 'https://admitindex.online').href}#breadcrumb`,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://admitindex.online/' },
+        { '@type': 'ListItem', position: 2, name: 'Colleges', item: 'https://admitindex.online/colleges/' },
+        { '@type': 'ListItem', position: 3, name: college.stateName, item: `https://admitindex.online${statePath(college.state)}` },
+        { '@type': 'ListItem', position: 4, name: college.name, item: `https://admitindex.online${canonical}` },
+      ],
+    },
+  ],
+};
+
+const simulatorCollege: CollegeIndexItem = {
+  slug: college.slug,
+  name: college.name,
+  city: college.city,
+  state: college.state,
+  stateName: college.stateName,
+  type: college.type,
+  acceptanceRate: college.acceptanceRate,
+  sat25: college.sat25,
+  sat75: college.sat75,
+  satSource: college.satSource,
+  act25: college.act25,
+  act75: college.act75,
+  gpaMid: college.gpaMid,
+  gpaLow: college.gpaLow,
+  gpaHigh: college.gpaHigh,
+  costOfAttendance: college.costOfAttendance,
+  netPriceAfterAid: college.netPriceAfterAid,
+  undergrads: college.undergrads,
+  graduationRate: college.graduationRate,
+  medianEarnings: college.medianEarnings,
+  setting: college.setting,
+  testPolicy: college.testPolicy,
+};
+
+const snapshot = [
+  { label: 'Acceptance rate', value: formatPercent(college.acceptanceRate), note: college.applied !== null ? `${formatNumber(college.applied)} applicants` : 'Share of applicants admitted' },
+  { label: 'SAT middle 50%', value: formatScoreRange(college.sat25, college.sat75, 'Not reported'), note: college.satSource === 'federal' ? 'Federal reported range' : college.satSource === 'model' ? 'Model-derived range' : 'Not reported' },
+  { label: 'ACT middle 50%', value: formatScoreRange(college.act25, college.act75, 'Not reported'), note: 'Composite score' },
+  { label: 'GPA profile', value: formatGpaRange(college.gpaLow, college.gpaHigh, 'Not reported'), note: `Midpoint ${formatGpa(college.gpaMid)}` },
+];
+---
+
+<BaseLayout title={title} description={description} canonical={canonical} type="profile" jsonLd={jsonLd}>
+  <div class="container-editorial">
+    <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-1.5 py-4 text-[0.68rem] text-ink-3">
+      <a class="hover:text-forest hover:underline" href="/">Home</a>
+      <span aria-hidden="true">/</span>
+      <a class="hover:text-forest hover:underline" href="/colleges/">Colleges</a>
+      <span aria-hidden="true">/</span>
+      <a class="hover:text-forest hover:underline" href={statePath(college.state)}>{college.stateName}</a>
+      <span aria-hidden="true">/</span>
+      <span class="truncate text-ink-2" aria-current="page">{college.name}</span>
+    </nav>
+
+    <header class="border-b border-line pb-8 pt-3 md:pt-5">
+      <div class="grid gap-8 lg:grid-cols-[1.45fr_0.55fr] lg:gap-12">
+        <div>
+          <p class="eyebrow">
+            {college.stateName} · {college.type === 'public' ? 'Public university' : 'Private institution'} · Federal data {college.dataYear ?? 2024}
+          </p>
+          <h1 class="display mt-4 max-w-4xl text-[clamp(2.6rem,5.5vw,4.8rem)]">{college.name}</h1>
+          <p class="mt-4 text-sm text-ink-2">
+            {location}
+            {college.setting ? ` · ${titleCase(college.setting)}` : ''}
+            {college.testPolicy ? ` · ${testPolicyLabel(college.testPolicy)}` : ''}
+          </p>
+          <p class="mt-4 max-w-2xl text-sm leading-relaxed text-ink-2">
+            {college.name} is a {college.type} institution in {college.stateName}. This profile compiles its reported
+            acceptance rate, test-score middle 50%, GPA profile, cost, and outcomes — with a calculator for your own
+            academic profile.
+          </p>
+          <div class="mt-5 flex flex-wrap gap-2.5">
+            <a class="btn-primary" href="#simulator">Estimate your chances</a>
+            <a class="btn-ghost" href={statePath(college.state)}>All {college.stateName} colleges</a>
+            {college.officialSite && (
+              <a class="btn-ghost" href={college.officialSite} target="_blank" rel="noopener noreferrer">
+                Official website ↗
+              </a>
+            )}
+          </div>
+        </div>
+
+        <aside class="border-t border-line pt-6 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
+          <p class="eyebrow">Acceptance rate</p>
+          <p class="stat-number mt-2 text-6xl leading-none text-forest md:text-7xl">{formatPercent(college.acceptanceRate)}</p>
+          <p class="mt-3 text-xs leading-relaxed text-ink-2">
+            {college.acceptanceRate !== null
+              ? college.applied !== null && college.admitted !== null
+                ? `Of ${formatNumber(college.applied)} applicants, ${formatNumber(college.admitted)} were admitted in the latest federal record.`
+                : 'Share of first-year applicants admitted in the latest federal record. Applicant counts are not published in this release.'
+              : 'A comparable acceptance rate is not reported in the current archive.'}
+          </p>
+          <div class="mt-4 flex items-center gap-2 text-[0.65rem] uppercase tracking-[0.12em] text-ink-3">
+            <span class="size-1.5 rounded-full bg-forest" aria-hidden="true"></span>
+            {stateCount} colleges in {college.stateName}
+          </div>
+        </aside>
+      </div>
+    </header>
+
+    <section id="simulator" class="scroll-mt-20 border-b border-line py-8 md:py-10">
+      <CollegeSimulator client:load college={simulatorCollege} />
+    </section>
+
+    <div class="grid gap-10 py-10 lg:grid-cols-[1.45fr_0.55fr] lg:gap-12">
+      <div>
+        <section aria-labelledby="snapshot-heading">
+          <div class="flex items-end justify-between gap-4">
+            <div>
+              <p class="eyebrow">Admissions snapshot</p>
+              <h2 id="snapshot-heading" class="h2-editorial mt-2">The numbers that matter</h2>
+            </div>
+            <p class="hidden text-right text-[0.68rem] text-ink-3 sm:block">Federal data · {college.dataYear ?? 2024}</p>
+          </div>
+          <div class="mt-5 grid grid-cols-2 gap-x-4 gap-y-5 border-y border-line py-5 md:grid-cols-4 md:gap-x-5">
+            {snapshot.map((item) => (
+              <div key={item.label}>
+                <p class="eyebrow">{item.label}</p>
+                <p class="stat-number mt-1.5 text-xl leading-tight text-ink md:text-2xl">{item.value}</p>
+                <p class="mt-1 text-[0.65rem] leading-snug text-ink-3">{item.note}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section class="mt-10" aria-labelledby="metrics-heading">
+          <p class="eyebrow">Admissions & outcomes</p>
+          <h2 id="metrics-heading" class="h2-editorial mt-2">Reported metrics</h2>
+          <p class="mt-2 text-sm text-ink-2">
+            Figures are the latest available federal records, normalized for comparison. “Not reported” means the
+            source did not publish a comparable value.
+          </p>
+
+          <div class="mt-5 overflow-x-auto">
+            <table class="table-editorial min-w-[34rem]">
+              <thead>
+                <tr>
+                  <th scope="col">Metric</th>
+                  <th scope="col">Reported figure</th>
+                  <th scope="col">Context</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row" class="font-medium text-ink">Acceptance rate</th>
+                  <td class="tabular font-semibold text-ink">{formatPercent(college.acceptanceRate)}</td>
+                  <td class="text-ink-2">{college.acceptanceRate !== null ? 'Share of applicants admitted' : 'Not reported in the archive'}</td>
+                </tr>
+                {(college.applied !== null || college.admitted !== null || college.enrolled !== null || college.yieldPercent !== null) && (
+                  <>
+                    <tr>
+                      <th scope="row" class="font-medium text-ink">Applicants</th>
+                      <td class="tabular">{formatNumber(college.applied)}</td>
+                      <td class="text-ink-2">First-year applications</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" class="font-medium text-ink">Admitted</th>
+                      <td class="tabular">{formatNumber(college.admitted)}</td>
+                      <td class="text-ink-2">Offers of admission</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" class="font-medium text-ink">Enrolled</th>
+                      <td class="tabular">{formatNumber(college.enrolled)}</td>
+                      <td class="text-ink-2">Students who matriculated</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" class="font-medium text-ink">Yield rate</th>
+                      <td class="tabular">{formatPercent(college.yieldPercent)}</td>
+                      <td class="text-ink-2">Enrolled ÷ admitted</td>
+                    </tr>
+                  </>
+                )}
+                <tr>
+                  <th scope="row" class="font-medium text-ink">SAT middle 50%</th>
+                  <td class="tabular">{formatScoreRange(college.sat25, college.sat75, 'Not reported')}</td>
+                  <td class="text-ink-2">{college.satSource === 'federal' ? 'Federal reported range' : college.satSource === 'model' ? 'Model-derived range' : 'Not reported'}</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="font-medium text-ink">ACT middle 50%</th>
+                  <td class="tabular">{formatScoreRange(college.act25, college.act75, 'Not reported')}</td>
+                  <td class="text-ink-2">Composite score</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="font-medium text-ink">GPA profile</th>
+                  <td class="tabular">{formatGpaRange(college.gpaLow, college.gpaHigh, 'Not reported')}</td>
+                  <td class="text-ink-2">Model profile; midpoint {formatGpa(college.gpaMid)}</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="font-medium text-ink">Test policy</th>
+                  <td>{testPolicyLabel(college.testPolicy)}</td>
+                  <td class="text-ink-2">As reported in the dataset</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="font-medium text-ink">Undergraduates</th>
+                  <td class="tabular">{formatNumber(college.undergrads)}</td>
+                  <td class="text-ink-2">Total undergraduate enrollment</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="font-medium text-ink">Cost of attendance</th>
+                  <td class="tabular">{formatCurrency(college.costOfAttendance)}</td>
+                  <td class="text-ink-2">Published annual cost</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="font-medium text-ink">Net price after aid</th>
+                  <td class="tabular">{formatCurrency(college.netPriceAfterAid)}</td>
+                  <td class="text-ink-2">Average after grant aid</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="font-medium text-ink">Graduation rate</th>
+                  <td class="tabular">{formatPercent(college.graduationRate)}</td>
+                  <td class="text-ink-2">Reported cohort rate</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="font-medium text-ink">Median earnings</th>
+                  <td class="tabular">{formatCurrency(college.medianEarnings)}</td>
+                  <td class="text-ink-2">10 years after entry</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="font-medium text-ink">Setting</th>
+                  <td>{titleCase(college.setting)}</td>
+                  <td class="text-ink-2">Campus environment</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="font-medium text-ink">Data year</th>
+                  <td class="tabular">{college.dataYear ?? 'Not reported'}</td>
+                  <td class="text-ink-2">Federal collection</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="mt-3 text-[0.68rem] leading-relaxed text-ink-3">
+            Source: {college.source}. Archive last updated {updated}. Admission estimates are for informational planning
+            only and are not predictions.
+          </p>
+        </section>
+
+        <section class="mt-10" aria-labelledby="faq-heading">
+          <p class="eyebrow">Frequently asked</p>
+          <h2 id="faq-heading" class="h2-editorial mt-2">Admissions questions</h2>
+          <div class="mt-4 divide-y divide-line border-y border-line">
+            {faqs.map((faq) => (
+              <details class="group py-4">
+                <summary class="flex cursor-pointer list-none items-start justify-between gap-4 font-serif text-lg font-medium text-ink marker:hidden">
+                  {faq.question}
+                  <span class="mt-0.5 inline-flex size-5 shrink-0 items-center justify-center rounded-full border border-line-strong text-ink-3 transition-transform group-open:rotate-45">
+                    <svg class="size-3" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                      <path d="M6 1.5v9M1.5 6h9" stroke-linecap="round" />
+                    </svg>
+                  </span>
+                </summary>
+                <p class="mt-3 max-w-2xl text-sm leading-relaxed text-ink-2">{faq.answer}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+
+        <section class="mt-10" aria-labelledby="similar-heading">
+          <p class="eyebrow">Compare</p>
+          <h2 id="similar-heading" class="h2-editorial mt-2">
+            Similar Colleges in {college.stateName} & Peer Institutions
+          </h2>
+          <p class="mt-2 text-sm text-ink-2">
+            Nearby profiles by admission rate and institutional type, starting with {college.stateName}.
+          </p>
+          <div class="mt-5 grid gap-px overflow-hidden rounded-sm border border-line bg-line sm:grid-cols-2">
+            {related.map(({ college: item, inState }) => (
+              <a href={`/college/${item.slug}/`} class="group bg-paper p-4 no-underline transition-colors hover:bg-forest-soft">
+                <div class="flex items-start justify-between gap-3">
+                  <div class="min-w-0">
+                    <h3 class="font-serif text-[1.02rem] font-medium leading-snug text-ink group-hover:text-forest">{item.name}</h3>
+                    <p class="mt-1 text-[0.66rem] text-ink-3">
+                      {item.city ? `${item.city}, ` : ''}{item.state} · {item.type === 'public' ? 'Public' : 'Private'}
+                    </p>
+                  </div>
+                  <span class="badge shrink-0 border-line-strong text-ink-3">{inState ? 'In state' : 'Peer'}</span>
+                </div>
+                <div class="mt-3 flex items-center justify-between gap-3 text-[0.68rem] text-ink-2">
+                  <span>Acceptance <span class="tabular font-semibold text-ink">{formatPercent(item.acceptanceRate)}</span></span>
+                  <span class="tabular">SAT {item.sat25 !== null && item.sat75 !== null ? `${formatNumber(item.sat25)}–${formatNumber(item.sat75)}` : 'n/r'}</span>
+                </div>
+              </a>
+            ))}
+          </div>
+        </section>
+      </div>
+
+      <aside class="space-y-6">
+        <div class="border border-line bg-paper-2/50 p-4">
+          <p class="eyebrow">At a glance</p>
+          <dl class="mt-3 space-y-2.5 text-xs">
+            <div class="flex justify-between gap-3">
+              <dt class="text-ink-3">Type</dt>
+              <dd class="font-medium capitalize text-ink">{college.type}</dd>
+            </div>
+            <div class="flex justify-between gap-3">
+              <dt class="text-ink-3">Undergraduates</dt>
+              <dd class="tabular font-medium text-ink">{formatNumber(college.undergrads)}</dd>
+            </div>
+            <div class="flex justify-between gap-3">
+              <dt class="text-ink-3">Cost of attendance</dt>
+              <dd class="tabular font-medium text-ink">{formatCurrency(college.costOfAttendance)}</dd>
+            </div>
+            <div class="flex justify-between gap-3">
+              <dt class="text-ink-3">Net price after aid</dt>
+              <dd class="tabular font-medium text-ink">{formatCurrency(college.netPriceAfterAid)}</dd>
+            </div>
+            <div class="flex justify-between gap-3">
+              <dt class="text-ink-3">Graduation rate</dt>
+              <dd class="tabular font-medium text-ink">{formatPercent(college.graduationRate)}</dd>
+            </div>
+            <div class="flex justify-between gap-3">
+              <dt class="text-ink-3">Median earnings</dt>
+              <dd class="tabular font-medium text-ink">{formatCurrency(college.medianEarnings)}</dd>
+            </div>
+            {college.yieldPercent !== null && (
+              <div class="flex justify-between gap-3">
+                <dt class="text-ink-3">Yield</dt>
+                <dd class="tabular font-medium text-ink">{formatPercent(college.yieldPercent)}</dd>
+              </div>
+            )}
+          </dl>
+        </div>
+
+        <div class="border border-line p-4">
+          <p class="eyebrow">Keep exploring</p>
+          <ul class="mt-3 space-y-2 text-xs">
+            <li><a class="text-forest underline decoration-forest/40 underline-offset-2" href={statePath(college.state)}>All colleges in {college.stateName}</a></li>
+            <li><a class="text-forest underline decoration-forest/40 underline-offset-2" href="/states/">Browse every state</a></li>
+            <li><a class="text-forest underline decoration-forest/40 underline-offset-2" href="/#calculator">Build a balanced college list</a></li>
+            <li><a class="text-forest underline decoration-forest/40 underline-offset-2" href="/methodology/">How estimates are calculated</a></li>
+          </ul>
+        </div>
+
+        <div class="border border-line p-4">
+          <p class="eyebrow">Data note</p>
+          <p class="mt-2 text-[0.68rem] leading-relaxed text-ink-3">
+            Compiled from public federal records (IPEDS / College Scorecard). Admissions data may lag the current
+            cycle. Verify deadlines, requirements, and costs with {college.name}.
+          </p>
+          {college.scorecardUrl && (
+            <a class="mt-2 inline-block text-[0.68rem] font-semibold text-forest underline decoration-forest/40 underline-offset-2" href={college.scorecardUrl} target="_blank" rel="noopener noreferrer">
+              Federal source record on College Scorecard ↗
+            </a>
+          )}
+          {college.collegeCalcUrl && (
+            <a class="mt-1 block text-[0.68rem] font-semibold text-forest underline decoration-forest/40 underline-offset-2" href={college.collegeCalcUrl} target="_blank" rel="noopener noreferrer">
+              Source record on CollegeCalcAI ↗
+            </a>
+          )}
+        </div>
+
+        <div class="border border-forest/30 bg-forest-soft/40 p-4">
+          <p class="eyebrow">Your chances</p>
+          <p class="mt-2 font-serif text-lg leading-snug text-ink">Test your own GPA and scores against {college.name}.</p>
+          <a class="btn-primary mt-3 w-full" href="#simulator">Open the simulator</a>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <AmazonPicks collegeName={college.name} />
+</BaseLayout>

@@ -1,0 +1,202 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import metaData from '../data/colleges.meta.json';
+import type { CollegeMeta } from '../lib/types';
+import { formatNumber } from '../lib/format';
+
+const meta = metaData as CollegeMeta;
+const updated = meta.generatedAt.slice(0, 10);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebPage',
+      '@id': 'https://admitindex.online/methodology/',
+      url: 'https://admitindex.online/methodology/',
+      name: 'Methodology & Data Sources',
+      description:
+        'How AdmitIndex compiles federal admissions data and calculates admission chance estimates, including limitations and affiliate disclosures.',
+      inLanguage: 'en-US',
+      isPartOf: { '@id': 'https://admitindex.online/#website' },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://admitindex.online/' },
+        { '@type': 'ListItem', position: 2, name: 'Methodology', item: 'https://admitindex.online/methodology/' },
+      ],
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title="Methodology & Data Sources | AdmitIndex"
+  description="How AdmitIndex compiles IPEDS and College Scorecard admissions data, calculates Safety/Target/Reach estimates, and handles live API fallbacks. Read the limitations and disclosures."
+  canonical="/methodology/"
+  jsonLd={jsonLd}
+>
+  <div class="container-editorial">
+    <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-1.5 py-4 text-[0.68rem] text-ink-3">
+      <a class="hover:text-forest hover:underline" href="/">Home</a>
+      <span aria-hidden="true">/</span>
+      <span class="text-ink-2" aria-current="page">Methodology</span>
+    </nav>
+
+    <header class="max-w-3xl border-b border-line pb-8 pt-3 md:pt-5">
+      <p class="eyebrow">Transparency</p>
+      <h1 class="display mt-4 text-[clamp(2.5rem,5.3vw,4.3rem)]">Methodology & data sources</h1>
+      <p class="mt-4 text-base leading-relaxed text-ink-2">
+        AdmitIndex is an independent, static-first archive. This page explains what is in the data, how the chance
+        estimates are produced, and what the numbers cannot tell you.
+      </p>
+      <p class="mt-4 text-[0.68rem] uppercase tracking-[0.12em] text-ink-3">
+        Archive updated {updated} · {formatNumber(meta.count)} college profiles
+      </p>
+    </header>
+
+    <article class="prose-editorial max-w-3xl py-8 md:py-10">
+      <h2 id="sources">1. Where the data comes from</h2>
+      <p>
+        Each college profile is compiled from public federal records — primarily the <strong>Integrated Postsecondary
+        Education Data System (IPEDS)</strong> and the <strong>U.S. Department of Education College Scorecard</strong>.
+        The normalized archive includes acceptance rate, SAT and ACT middle 50% ranges, undergraduates, cost of
+        attendance, net price after aid, graduation rate, and median earnings where reported. The current archive is
+        built from the College Scorecard <strong>2025-26</strong> release and covers four-year institutions with at least
+        100 undergraduates and a reported acceptance rate.
+      </p>
+      <p>
+        Applicant, admitted, and enrolled counts are not included in this federal release, so those fields are marked
+        “Not reported” rather than estimated. The GPA profile is a transparent model derived from each college's
+        selectivity and test-score profile; it is labelled as modeled wherever it appears.
+      </p>
+      <p>
+        The live chance endpoint is provided by
+        <a href="https://collegecalcai.com/" target="_blank" rel="noopener noreferrer">CollegeCalcAI</a>. AdmitIndex
+        credits CollegeCalcAI for live estimates and links back to the returned result page. The archive is not
+        affiliated with CollegeCalcAI, IPEDS, the College Scorecard, or any college or university.
+      </p>
+      <p>
+        Federal data is a snapshot, not a live feed. The most recent federal collection represented here is the
+        <strong>2024</strong> admissions cohort, published in the 2025-26 release. Colleges can change test policies,
+        costs, deadlines, and admission rates after a data year closes. Always verify current requirements with the
+        admissions office.
+      </p>
+
+      <h2 id="calculator">2. How the chance estimate works</h2>
+      <p>
+        The calculator is deliberately simple and deterministic. For each college, it starts with the reported
+        acceptance rate and asks how your academic profile compares with the students that college typically admits:
+      </p>
+      <ul>
+        <li>
+          <strong>Test score position.</strong> Your SAT (or an ACT-to-SAT equivalent) is placed inside the college's
+          reported middle 50% range. A score at the 75th percentile is treated more favorably than one at the 25th.
+        </li>
+        <li>
+          <strong>GPA position.</strong> Your unweighted GPA is compared with the archive's modeled GPA profile for
+          the college. The midpoint is shown on each profile as a planning reference, not a published cutoff.
+        </li>
+        <li>
+          <strong>AP/IB rigor.</strong> A small adjustment reflects additional advanced coursework, capped so it cannot
+          dominate the estimate.
+        </li>
+        <li>
+          <strong>Selectivity.</strong> The academic-fit adjustment is applied on the odds scale, weighting profile
+          differences more heavily at highly selective colleges.
+        </li>
+      </ul>
+      <p>
+        The result is an estimated chance from 1% to 99%. It is then grouped into:
+      </p>
+      <div class="not-prose my-5 overflow-x-auto">
+        <table class="table-editorial min-w-[30rem]">
+          <thead>
+            <tr>
+              <th scope="col">Band</th>
+              <th scope="col">Estimated chance</th>
+              <th scope="col">Planning meaning</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row" class="font-medium text-forest">Safety</th>
+              <td class="tabular">70% or higher</td>
+              <td class="text-ink-2">Academics sit at or above the admitted profile.</td>
+            </tr>
+            <tr>
+              <th scope="row" class="font-medium text-target">Target</th>
+              <td class="tabular">30%–69%</td>
+              <td class="text-ink-2">A realistic match within the competitive range.</td>
+            </tr>
+            <tr>
+              <th scope="row" class="font-medium text-reach">Reach</th>
+              <td class="tabular">Below 30%</td>
+              <td class="text-ink-2">Selective or ambitious; a considered application.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        The model does not know your essays, recommendations, class rank, major, residency, legacy status, athletic
+        recruitment, or the institutional priorities of a given year. Those factors can move an individual decision far
+        from a statistical estimate.
+      </p>
+
+      <h2 id="live-api">3. Live API and local fallback</h2>
+      <p>
+        When you calculate, the page attempts to query CollegeCalcAI's public
+        <code>/api/v1/score-range</code> endpoint for a live score check. If you select a specific college, it also
+        attempts <code>/api/v1/chances</code> for a single-college estimate. These requests are made directly from your
+        browser; no account or API key is required.
+      </p>
+      <p>
+        External services can fail because of network conditions, rate limits, or CORS policy. When that happens, the
+        calculator automatically falls back to a local model using the static archive in <code>src/data/colleges.json</code>.
+        A badge on the results tells you which source was used: <strong>Live API</strong> or <strong>Local model</strong>.
+        The per-college Safety/Target/Reach bands are always computed locally so the list stays consistent.
+      </p>
+
+      <h2 id="limits">4. What the estimates are not</h2>
+      <p>
+        An estimate is not a prediction, a promise, or an admissions decision. A “Safety” college can deny an applicant;
+        a “Reach” can admit one. The bands are a planning aid for building a balanced list, not a substitute for
+        counseling or a college's own net-price calculator and admissions guidance.
+      </p>
+      <p>
+        Cost figures are published cost of attendance and average net price after grant aid. They are not a personal
+        financial-aid offer. Earnings are median values for federal-aid recipients and are not a guarantee of outcomes.
+      </p>
+
+      <h2 id="affiliate">5. Affiliate disclosure & editorial independence</h2>
+      <p>
+        Some outbound links in the “Test Prep & College Readiness” sections are Amazon Associates links. If you buy
+        through one, AdmitIndex may earn a commission at no additional cost to you. Recommendations are selected for
+        their relevance to admissions preparation; they do not influence college profiles, rankings, or estimates.
+      </p>
+      <p>
+        <strong>As an Amazon Associate I earn from qualifying purchases.</strong>
+      </p>
+      <p>
+        <strong>Admissions data compiled from public federal records (IPEDS / College Scorecard). Estimates are for
+        informational planning only.</strong>
+      </p>
+
+      <hr />
+
+      <p class="text-xs text-ink-3">
+        Questions or corrections? The archive is maintained as an independent editorial project. Data corrections can
+        be checked against the linked federal source records and each college's official common data set.
+      </p>
+    </article>
+
+    <section class="border-t border-line py-8">
+      <div class="flex flex-wrap items-center gap-3">
+        <a class="btn-primary" href="/#calculator">Open the calculator</a>
+        <a class="btn-ghost" href="/colleges/">Browse the directory</a>
+        <a class="btn-ghost" href="/states/">Colleges by state</a>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

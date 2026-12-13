@@ -1,0 +1,254 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import collegesData from '../../data/colleges.json';
+import metaData from '../../data/colleges.meta.json';
+import type { CollegeMeta, CollegeRecord } from '../../lib/types';
+import { formatNumber, formatPercent, formatScoreRange, selectivityLabel } from '../../lib/format';
+
+const colleges = [...(collegesData as CollegeRecord[])].sort((a, b) =>
+  a.name.localeCompare(b.name, 'en', { sensitivity: 'base' }),
+);
+const meta = metaData as CollegeMeta;
+const total = colleges.length;
+const dataYear = meta.dataYear ?? 2024;
+const stateOptions = [...meta.states].sort((a, b) => a.name.localeCompare(b.name, 'en', { sensitivity: 'base' }));
+
+const grouped = new Map<string, CollegeRecord[]>();
+for (const college of colleges) {
+  const first = college.name[0]?.toUpperCase() ?? '#';
+  const letter = /[A-Z]/.test(first) ? first : '#';
+  const group = grouped.get(letter) ?? [];
+  group.push(college);
+  grouped.set(letter, group);
+}
+const groups = [...grouped.entries()].sort(([a], [b]) => a.localeCompare(b));
+const letters = groups.map(([letter]) => letter);
+
+const title = `College Directory — All ${formatNumber(total)} U.S. Colleges A–Z | AdmitIndex`;
+const description = `Browse every college in the AdmitIndex archive, A–Z. Filter ${formatNumber(total)} U.S. four-year colleges by state and selectivity, with acceptance rates and SAT ranges in one index.`;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'CollectionPage',
+      '@id': 'https://admitindex.online/colleges/',
+      url: 'https://admitindex.online/colleges/',
+      name: 'College Directory',
+      description,
+      inLanguage: 'en-US',
+      isPartOf: { '@id': 'https://admitindex.online/#website' },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://admitindex.online/' },
+        { '@type': 'ListItem', position: 2, name: 'Colleges', item: 'https://admitindex.online/colleges/' },
+      ],
+    },
+  ],
+};
+---
+
+<BaseLayout title={title} description={description} canonical="/colleges/" jsonLd={jsonLd}>
+  <div class="container-editorial">
+    <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-1.5 py-4 text-[0.68rem] text-ink-3">
+      <a class="hover:text-forest hover:underline" href="/">Home</a>
+      <span aria-hidden="true">/</span>
+      <span class="text-ink-2" aria-current="page">Colleges</span>
+    </nav>
+
+    <header class="border-b border-line pb-8 pt-3 md:pt-5">
+      <div class="grid gap-8 lg:grid-cols-[1.3fr_0.7fr] lg:gap-12">
+        <div>
+          <p class="eyebrow">The complete index</p>
+          <h1 class="display mt-4 text-[clamp(2.6rem,5.5vw,4.6rem)]">College directory</h1>
+          <p class="mt-4 max-w-2xl text-sm leading-relaxed text-ink-2 md:text-base">
+            Every one of the {formatNumber(total)} colleges in the archive, A–Z. Filter by state or selectivity, search
+            by name, and open a full admissions profile with a chance calculator.
+          </p>
+          <div class="mt-5 flex flex-wrap gap-2.5">
+            <a class="btn-primary" href="/#calculator">Calculate your chances</a>
+            <a class="btn-ghost" href="/states/">Browse by state</a>
+          </div>
+        </div>
+
+        <aside class="border-t border-line pt-5 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
+          <dl class="divide-y divide-line border-y border-line">
+            <div class="flex items-baseline justify-between gap-4 py-2.5">
+              <dt class="text-xs text-ink-2">College profiles</dt>
+              <dd class="stat-number text-xl text-ink">{formatNumber(total)}</dd>
+            </div>
+            <div class="flex items-baseline justify-between gap-4 py-2.5">
+              <dt class="text-xs text-ink-2">States & territories</dt>
+              <dd class="stat-number text-xl text-ink">{meta.states.length}</dd>
+            </div>
+            <div class="flex items-baseline justify-between gap-4 py-2.5">
+              <dt class="text-xs text-ink-2">Data source</dt>
+              <dd class="text-right text-xs font-medium text-ink">IPEDS / Scorecard</dd>
+            </div>
+            <div class="flex items-baseline justify-between gap-4 py-2.5">
+              <dt class="text-xs text-ink-2">Federal data year</dt>
+              <dd class="stat-number text-xl text-ink">{dataYear}</dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
+    </header>
+
+    <section class="py-8 md:py-10" aria-labelledby="directory-heading">
+      <div class="flex items-end justify-between gap-4">
+        <div>
+          <p class="eyebrow">Filter the archive</p>
+          <h2 id="directory-heading" class="h2-editorial mt-2">Search and filter</h2>
+        </div>
+        <p id="directory-count" class="text-[0.68rem] text-ink-3" aria-live="polite">
+          Showing {formatNumber(total)} of {formatNumber(total)} colleges
+        </p>
+      </div>
+
+      <div class="mt-5 grid gap-3 border-y border-line bg-paper-2/40 px-4 py-4 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr] md:px-5">
+        <div class="sm:col-span-2 lg:col-span-1">
+          <label class="field-label" for="directory-search">Search by college, city, or state</label>
+          <div class="relative">
+            <svg class="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-ink-3" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <circle cx="8.5" cy="8.5" r="5.5" />
+              <path d="m12.7 12.7 4 4" stroke-linecap="round" />
+            </svg>
+            <input id="directory-search" class="field pl-9" type="search" placeholder="Try “Michigan” or “Boston”" autocomplete="off" />
+          </div>
+        </div>
+        <div>
+          <label class="field-label" for="directory-state">State</label>
+          <select id="directory-state" class="field">
+            <option value="">All states</option>
+            {stateOptions.map((state) => (
+              <option value={state.code}>{state.name}</option>
+            ))}
+          </select>
+        </div>
+        <div>
+          <label class="field-label" for="directory-selectivity">Selectivity</label>
+          <select id="directory-selectivity" class="field">
+            <option value="">All selectivity levels</option>
+            <option value="most">Most Selective · under 20%</option>
+            <option value="selective">Selective · 20–49%</option>
+            <option value="accessible">Accessible · 50%+</option>
+          </select>
+        </div>
+      </div>
+
+      <nav aria-label="Jump to letter" class="mt-5 flex flex-wrap gap-1.5">
+        {letters.map((letter) => (
+          <a
+            class="inline-flex size-7 items-center justify-center rounded-full border border-line text-[0.65rem] font-semibold text-ink-2 no-underline transition-colors hover:border-forest hover:bg-forest-soft hover:text-forest"
+            href={`#letter-${letter}`}
+          >{letter}</a>
+        ))}
+      </nav>
+
+      <div id="directory-empty" class="mt-6 hidden border border-dashed border-line-strong bg-paper-2/50 px-5 py-8 text-center">
+        <p class="font-serif text-xl text-ink">No colleges match those filters</p>
+        <p class="mx-auto mt-2 max-w-md text-sm text-ink-2">Try a different spelling, clear the state filter, or choose a broader selectivity level.</p>
+      </div>
+
+      <div id="directory-list" class="mt-6">
+        {groups.map(([letter, items]) => (
+          <section data-letter-group id={`letter-${letter}`} class="scroll-mt-20">
+            <div class="flex items-baseline gap-4 border-b border-line-strong pb-1.5 pt-6">
+              <h3 class="font-serif text-2xl font-medium text-forest">{letter}</h3>
+              <span class="text-[0.65rem] uppercase tracking-[0.12em] text-ink-3">{items.length} colleges</span>
+            </div>
+            <ul class="divide-y divide-line">
+              {items.map((college) => (
+                <li
+                  data-college
+                  data-state={college.state}
+                  data-ar={college.acceptanceRate ?? ''}
+                  data-search={`${college.name} ${college.city ?? ''} ${college.stateName}`.toLowerCase()}
+                >
+                  <a href={`/college/${college.slug}/`} class="group grid grid-cols-[1.7fr_1fr] gap-2 px-1 py-2.5 no-underline transition-colors hover:bg-paper-2/70 sm:grid-cols-[2.4fr_1fr_0.8fr_1fr] sm:items-center sm:gap-4">
+                    <span class="min-w-0">
+                      <span class="block truncate text-sm font-medium text-ink group-hover:text-forest">{college.name}</span>
+                      <span class="mt-0.5 block truncate text-[0.65rem] text-ink-3">
+                        {college.city ? `${college.city}, ` : ''}{college.stateName}
+                      </span>
+                    </span>
+                    <span class="text-[0.68rem] text-ink-2">
+                      <span class="sm:hidden">Acceptance </span>
+                      <span class="tabular font-semibold text-ink">{formatPercent(college.acceptanceRate)}</span>
+                    </span>
+                    <span class="hidden text-[0.68rem] text-ink-2 sm:block">{selectivityLabel(college.acceptanceRate)}</span>
+                    <span class="hidden text-right text-[0.68rem] text-ink-2 sm:block">
+                      SAT {formatScoreRange(college.sat25, college.sat75, 'n/r')}
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (() => {
+      const search = document.getElementById('directory-search');
+      const state = document.getElementById('directory-state');
+      const selectivity = document.getElementById('directory-selectivity');
+      const count = document.getElementById('directory-count');
+      const empty = document.getElementById('directory-empty');
+      const list = document.getElementById('directory-list');
+      if (!search || !state || !selectivity || !count || !empty || !list) return;
+
+      const rows = Array.from(list.querySelectorAll('[data-college]'));
+      const groups = Array.from(list.querySelectorAll('[data-letter-group]'));
+
+      const normalize = (value) =>
+        value
+          .toLowerCase()
+          .normalize('NFKD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .replace(/[^a-z0-9\s]/g, ' ')
+          .replace(/\s+/g, ' ')
+          .trim();
+
+      const matchesSelectivity = (rate, level) => {
+        if (!level) return true;
+        const value = Number(rate);
+        if (!Number.isFinite(value)) return false;
+        if (level === 'most') return value < 20;
+        if (level === 'selective') return value >= 20 && value < 50;
+        return value >= 50;
+      };
+
+      const apply = () => {
+        const query = normalize(search.value);
+        const stateValue = state.value;
+        const level = selectivity.value;
+        let shown = 0;
+
+        rows.forEach((row) => {
+          const matches =
+            (!query || (row.dataset.search || '').includes(query)) &&
+            (!stateValue || row.dataset.state === stateValue) &&
+            matchesSelectivity(row.dataset.ar, level);
+          row.hidden = !matches;
+          if (matches) shown += 1;
+        });
+
+        groups.forEach((group) => {
+          group.hidden = !group.querySelector('[data-college]:not([hidden])');
+        });
+
+        count.textContent = `Showing ${shown.toLocaleString('en-US')} of ${rows.length.toLocaleString('en-US')} colleges`;
+        empty.classList.toggle('hidden', shown !== 0);
+      };
+
+      search.addEventListener('input', apply);
+      state.addEventListener('change', apply);
+      selectivity.addEventListener('change', apply);
+    })();
+  </script>
+</BaseLayout>

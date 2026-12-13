@@ -1,0 +1,107 @@
+---
+interface Props {
+  collegeName?: string;
+  title?: string;
+  eyebrow?: string;
+}
+
+const {
+  collegeName,
+  title = 'Test Prep & College Readiness',
+  eyebrow = 'Editorial picks',
+} = Astro.props;
+
+const thirdQuery = collegeName ? `${collegeName} college dorm study essentials` : 'college dorm study essentials';
+
+const items = [
+  {
+    number: '01',
+    title: 'Official SAT & ACT Prep Guides',
+    copy: 'Practice exams & score-boosting study manuals',
+    icon: 'book',
+    href: `https://www.amazon.com/s?k=${encodeURIComponent('official SAT ACT prep book study guide 2026')}&tag=lizardbros-20`,
+  },
+  {
+    number: '02',
+    title: 'Exam-Approved Graphing Calculators',
+    copy: 'TI-84 Plus CE & scientific models allowed on SAT/ACT/AP',
+    icon: 'calculator',
+    href: `https://www.amazon.com/s?k=${encodeURIComponent('TI-84 Plus CE graphing calculator SAT approved')}&tag=lizardbros-20`,
+  },
+  {
+    number: '03',
+    title: 'College & Dorm Study Essentials',
+    copy: 'Freshman desk gear, backpacks & campus organization',
+    icon: 'backpack',
+    href: `https://www.amazon.com/s?k=${encodeURIComponent(thirdQuery)}&tag=lizardbros-20`,
+  },
+];
+---
+
+<section class="border-y border-line bg-paper-2/60" aria-labelledby="amazon-picks-heading">
+  <div class="container-editorial py-9 md:py-12">
+    <div class="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+      <div>
+        <p class="eyebrow">{eyebrow}</p>
+        <h2 id="amazon-picks-heading" class="mt-2 font-serif text-2xl font-medium tracking-[-0.03em] text-ink md:text-[1.85rem]">
+          {title}
+        </h2>
+      </div>
+      <p class="max-w-sm text-xs leading-relaxed text-ink-3">
+        Practical tools for the admissions season. Links support this archive through the Amazon Associates program.
+      </p>
+    </div>
+
+    <div class="mt-7 grid gap-px overflow-hidden rounded-sm border border-line bg-line md:grid-cols-3">
+      {items.map((item) => (
+        <a
+          href={item.href}
+          target="_blank"
+          rel="sponsored nofollow noopener noreferrer"
+          class="group flex flex-col bg-paper p-5 no-underline transition-colors hover:bg-forest-soft md:p-6"
+          aria-label={`${item.title} — opens Amazon in a new tab`}
+        >
+          <div class="flex items-start justify-between gap-4">
+            <span class="inline-flex size-10 items-center justify-center rounded-full border border-line-strong bg-paper-2 text-forest">
+              {item.icon === 'book' && (
+                <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <path d="M4.5 5.2A2.7 2.7 0 0 1 7.2 2.5H19.5v17H7.2a2.7 2.7 0 0 0-2.7 2.7V5.2Z" stroke-linejoin="round" />
+                  <path d="M4.5 19.5v.7A1.3 1.3 0 0 0 5.8 21.5h13.7M8.5 6h7M8.5 9.5h5" stroke-linecap="round" />
+                </svg>
+              )}
+              {item.icon === 'calculator' && (
+                <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <rect x="5" y="2.5" width="14" height="19" rx="1.6" />
+                  <path d="M8 6.5h8v2.2H8zM8.5 12h.01M12 12h.01M15.5 12h.01M8.5 15.2h.01M12 15.2h.01M15.5 15.2h.01M8.5 18.4h.01M12 18.4h.01M15.5 18.4h.01" stroke-linecap="round" />
+                </svg>
+              )}
+              {item.icon === 'backpack' && (
+                <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <path d="M7 9V7.6a5 5 0 0 1 10 0V9M5.5 9h13a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 18.5 21h-13A1.5 1.5 0 0 1 4 19.5v-9A1.5 1.5 0 0 1 5.5 9Z" stroke-linejoin="round" />
+                  <path d="M9 12.5h6M9 16h6M9 21v-2.5M15 21v-2.5" stroke-linecap="round" />
+                </svg>
+              )}
+            </span>
+            <span class="tabular text-[0.65rem] font-semibold tracking-[0.12em] text-ink-3">{item.number}</span>
+          </div>
+
+          <h3 class="mt-5 font-serif text-[1.18rem] font-medium leading-snug tracking-[-0.02em] text-ink group-hover:text-forest">
+            {item.title}
+          </h3>
+          <p class="mt-2 flex-1 text-xs leading-relaxed text-ink-2">{item.copy}</p>
+          <span class="mt-5 inline-flex items-center gap-1.5 text-[0.68rem] font-semibold uppercase tracking-[0.12em] text-forest">
+            Browse on Amazon
+            <svg class="size-3.5 transition-transform group-hover:translate-x-0.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+        </a>
+      ))}
+    </div>
+
+    <p class="mt-3 text-[0.68rem] leading-relaxed text-ink-3">
+      Amazon and the Amazon logo are trademarks of Amazon.com, Inc. or its affiliates. Recommendations are selected for
+      the admissions and college-readiness context; availability and prices are set by Amazon.
+    </p>
+  </div>
+</section>

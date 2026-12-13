@@ -1,0 +1,355 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Calculator from '../components/react/Calculator';
+import CollegeExplorer from '../components/react/CollegeExplorer';
+import AmazonPicks from '../components/AmazonPicks.astro';
+import collegesData from '../data/colleges.json';
+import metaData from '../data/colleges.meta.json';
+import type { CollegeMeta, CollegeRecord } from '../lib/types';
+import { statePath } from '../lib/states';
+import { formatNumber, formatPercent } from '../lib/format';
+
+const colleges = collegesData as CollegeRecord[];
+const meta = metaData as CollegeMeta;
+
+const total = meta.count;
+const jurisdictionCount = meta.states.length;
+const dataYear = colleges.find((college) => college.dataYear)?.dataYear ?? 2024;
+const withAcceptance = colleges.filter((college) => college.acceptanceRate !== null);
+const averageAcceptance = withAcceptance.length
+  ? withAcceptance.reduce((sum, college) => sum + (college.acceptanceRate ?? 0), 0) / withAcceptance.length
+  : null;
+
+const featuredNames = [
+  'Harvard University',
+  'Stanford University',
+  'Massachusetts Institute of Technology',
+  'University of Michigan',
+  'New York University',
+  'University of Texas at Austin',
+  'University of Florida',
+  'Georgia Institute of Technology',
+  'Amherst College',
+  'Pomona College',
+  'Ohio State University',
+  'University of California, Berkeley',
+];
+
+const featured = featuredNames
+  .map((name) => {
+    const exact = colleges.find((college) => college.name.toLowerCase() === name.toLowerCase());
+    if (exact) return exact;
+    const needle = name.toLowerCase().replace('university of california, ', '');
+    return colleges.find((college) => college.name.toLowerCase().includes(needle));
+  })
+  .filter((college): college is CollegeRecord => Boolean(college))
+  .slice(0, 12);
+
+const topStates = [...meta.states].sort((a, b) => b.count - a.count).slice(0, 8);
+
+const faqs = [
+  {
+    question: 'How does the AdmitIndex admissions chance calculator work?',
+    answer:
+      'Enter your unweighted GPA, optional SAT or ACT score, AP/IB course count, and an optional state filter. AdmitIndex compares your profile with each college’s federal acceptance rate, reported test-score middle 50%, and GPA profile, then groups the results into Safety (70%+), Target (30–69%), and Reach (below 30%) estimates.',
+  },
+  {
+    question: 'Are the acceptance rates and SAT/ACT ranges on AdmitIndex official?',
+    answer:
+      'The archive is compiled from public federal records — primarily IPEDS and the College Scorecard — and normalized for consistent comparison. Admissions figures can lag the current application cycle, and some colleges do not report every metric. Always confirm deadlines, requirements, and current data with the college.',
+  },
+  {
+    question: 'What is the difference between a Safety, Target, and Reach college?',
+    answer:
+      'A Safety estimate is 70% or higher, a Target is 30–69%, and a Reach is below 30%. These are planning bands, not guarantees. Holistic review, essays, recommendations, major choice, and institutional priorities can change an individual decision.',
+  },
+  {
+    question: 'Does AdmitIndex cost anything?',
+    answer:
+      'No. AdmitIndex is free to use and does not require an account. Some outbound links to Amazon are affiliate links; if you buy through them, AdmitIndex may earn a commission at no extra cost to you.',
+  },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': 'https://admitindex.online/#website',
+      url: 'https://admitindex.online/',
+      name: 'AdmitIndex',
+      description: `U.S. College Admissions Data Archive & Chance Calculator. Acceptance rates, SAT/ACT ranges, GPA profiles, and costs for ${formatNumber(total)} colleges.`,
+      inLanguage: 'en-US',
+      publisher: { '@id': 'https://admitindex.online/#organization' },
+    },
+    {
+      '@type': 'Organization',
+      '@id': 'https://admitindex.online/#organization',
+      name: 'AdmitIndex',
+      url: 'https://admitindex.online/',
+      logo: 'https://admitindex.online/favicon.svg',
+      description: 'An independent, static-first archive of U.S. college admissions data.',
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': 'https://admitindex.online/#faq',
+      mainEntity: faqs.map((faq) => ({
+        '@type': 'Question',
+        name: faq.question,
+        acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+      })),
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title="AdmitIndex — U.S. College Admissions Data & Chance Calculator"
+  description={`Explore acceptance rates, SAT/ACT ranges, GPA profiles, and costs for ${formatNumber(total)} U.S. colleges. Estimate your admission chances with a transparent, static-first calculator.`}
+  canonical="/"
+  jsonLd={jsonLd}
+>
+  <section class="relative overflow-hidden border-b border-line">
+    <div class="container-editorial py-10 md:py-16 lg:py-20">
+      <div class="grid gap-12 lg:grid-cols-[1.35fr_0.65fr] lg:gap-16">
+        <div>
+          <p class="eyebrow">The 2026 edition · Federal data</p>
+          <h1 class="display mt-5 max-w-4xl">
+            The U.S. college admissions archive, <em class="font-normal text-forest">in plain numbers.</em>
+          </h1>
+          <p class="mt-6 max-w-2xl text-base leading-relaxed text-ink-2 md:text-lg">
+            Compare admission rates, SAT and ACT ranges, GPA profiles, and costs across {formatNumber(total)} four-year
+            colleges. Then estimate your own chances with a transparent model built on public federal records.
+          </p>
+
+          <div class="mt-8 flex flex-col gap-2.5 sm:flex-row">
+            <a class="btn-primary" href="#calculator">
+              Calculate my chances
+              <svg class="size-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+            <a class="btn-ghost" href="/colleges/">Browse the full archive</a>
+          </div>
+
+          <div class="mt-10 flex flex-wrap items-center gap-x-6 gap-y-2 text-[0.7rem] text-ink-3">
+            <span class="inline-flex items-center gap-1.5">
+              <span class="size-1.5 rounded-full bg-forest" aria-hidden="true"></span>
+              IPEDS / College Scorecard
+            </span>
+            <span>No account required</span>
+            <span>Static-first, fast by design</span>
+          </div>
+        </div>
+
+        <aside class="relative border-t border-line pt-6 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
+          <div class="flex items-baseline justify-between gap-4">
+            <p class="eyebrow">The archive at a glance</p>
+            <span class="text-[0.62rem] uppercase tracking-[0.14em] text-ink-3">Vol. 01</span>
+          </div>
+          <dl class="mt-4 divide-y divide-line border-y border-line">
+            <div class="flex items-baseline justify-between gap-4 py-3">
+              <dt class="text-xs text-ink-2">Four-year colleges</dt>
+              <dd class="stat-number text-2xl text-ink">{formatNumber(total)}</dd>
+            </div>
+            <div class="flex items-baseline justify-between gap-4 py-3">
+              <dt class="text-xs text-ink-2">States & territories</dt>
+              <dd class="stat-number text-2xl text-ink">{jurisdictionCount}</dd>
+            </div>
+            <div class="flex items-baseline justify-between gap-4 py-3">
+              <dt class="text-xs text-ink-2">Average acceptance rate</dt>
+              <dd class="stat-number text-2xl text-forest">{formatPercent(averageAcceptance)}</dd>
+            </div>
+            <div class="flex items-baseline justify-between gap-4 py-3">
+              <dt class="text-xs text-ink-2">Federal data year</dt>
+              <dd class="stat-number text-2xl text-ink">{dataYear}</dd>
+            </div>
+          </dl>
+          <p class="mt-4 text-[0.68rem] leading-relaxed text-ink-3">
+            Every college profile includes acceptance rate, test-score middle 50%, GPA profile, cost of attendance,
+            graduation rate, and median earnings where reported.
+          </p>
+          <a href="/methodology/" class="mt-3 inline-block text-[0.7rem] font-semibold text-forest underline decoration-forest/40 underline-offset-2 hover:decoration-forest">
+            Read the methodology →
+          </a>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section id="calculator" class="scroll-mt-20 border-b border-line">
+    <div class="container-editorial py-10 md:py-14">
+      <div class="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+        <div class="max-w-2xl">
+          <p class="eyebrow">Primary tool</p>
+          <h2 class="h2-editorial mt-2">Admissions Chance & College List Calculator</h2>
+          <p class="mt-3 text-sm leading-relaxed text-ink-2 md:text-base">
+            Add your academic profile and, optionally, one specific college. The calculator checks the live score-range
+            API and falls back to the local archive if the service is unavailable.
+          </p>
+        </div>
+        <p class="max-w-xs text-[0.68rem] leading-relaxed text-ink-3">
+          Safety 70%+ · Target 30–69% · Reach below 30%. Estimates are for planning, not predictions.
+        </p>
+      </div>
+
+      <div class="mt-7">
+        <Calculator client:load />
+      </div>
+    </div>
+  </section>
+
+  <AmazonPicks />
+
+  <section id="explore" class="scroll-mt-20 border-b border-line">
+    <div class="container-editorial py-10 md:py-14">
+      <div class="flex flex-col justify-between gap-3 md:flex-row md:items-end">
+        <div class="max-w-2xl">
+          <p class="eyebrow">The archive</p>
+          <h2 class="h2-editorial mt-2">Explore colleges by state and selectivity</h2>
+          <p class="mt-3 text-sm leading-relaxed text-ink-2 md:text-base">
+            Filter instantly by state, selectivity, or name. Every row links to a full profile with a college-specific
+            chance simulator.
+          </p>
+        </div>
+        <a href="/colleges/" class="shrink-0 text-[0.72rem] font-semibold text-forest underline decoration-forest/40 underline-offset-2 hover:decoration-forest">
+          Full A–Z directory →
+        </a>
+      </div>
+      <div class="mt-6">
+        <CollegeExplorer client:visible />
+      </div>
+    </div>
+  </section>
+
+  <section class="border-b border-line">
+    <div class="container-editorial py-10 md:py-14">
+      <div class="grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
+        <div>
+          <p class="eyebrow">A selection</p>
+          <h2 class="h2-editorial mt-2">Start with a few notable profiles</h2>
+          <p class="mt-3 max-w-md text-sm leading-relaxed text-ink-2">
+            From open-access public universities to single-digit admit rates, the archive keeps the comparison honest.
+          </p>
+          <a href="/colleges/" class="mt-4 inline-block text-[0.72rem] font-semibold text-forest underline decoration-forest/40 underline-offset-2 hover:decoration-forest">
+            All {formatNumber(total)} colleges →
+          </a>
+        </div>
+
+        <div class="grid gap-px overflow-hidden rounded-sm border border-line bg-line sm:grid-cols-2">
+          {featured.map((college) => (
+            <a href={`/college/${college.slug}/`} class="group bg-paper p-4 no-underline transition-colors hover:bg-forest-soft">
+              <div class="flex items-start justify-between gap-3">
+                <h3 class="font-serif text-[1.08rem] font-medium leading-snug tracking-[-0.02em] text-ink group-hover:text-forest">
+                  {college.name}
+                </h3>
+                <span class="stat-number shrink-0 text-lg text-forest">{formatPercent(college.acceptanceRate)}</span>
+              </div>
+              <p class="mt-1.5 text-[0.68rem] text-ink-3">
+                {college.city ? `${college.city}, ` : ''}{college.stateName} · {college.type === 'public' ? 'Public' : 'Private'}
+              </p>
+              <p class="mt-2 text-[0.68rem] text-ink-2">
+                SAT {college.sat25 !== null && college.sat75 !== null ? `${formatNumber(college.sat25)}–${formatNumber(college.sat75)}` : 'not reported'}
+              </p>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-b border-line bg-paper-2/40">
+    <div class="container-editorial py-10 md:py-14">
+      <div class="flex flex-col justify-between gap-3 md:flex-row md:items-end">
+        <div>
+          <p class="eyebrow">By state</p>
+          <h2 class="h2-editorial mt-2">The largest state archives</h2>
+        </div>
+        <a href="/states/" class="text-[0.72rem] font-semibold text-forest underline decoration-forest/40 underline-offset-2 hover:decoration-forest">
+          All states & territories →
+        </a>
+      </div>
+      <div class="mt-6 grid gap-px overflow-hidden rounded-sm border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
+        {topStates.map((state) => (
+          <a href={statePath(state.code)} class="group bg-paper p-4 no-underline transition-colors hover:bg-forest-soft">
+            <p class="font-serif text-lg font-medium text-ink group-hover:text-forest">{state.name}</p>
+            <p class="mt-1 text-[0.68rem] text-ink-3">
+              {formatNumber(state.count)} colleges · avg. admit {formatPercent(state.avgAcceptanceRate)}
+            </p>
+            <p class="mt-2 text-[0.68rem] text-ink-2">
+              SAT {state.avgSat25 !== null && state.avgSat75 !== null ? `${formatNumber(Math.round(state.avgSat25))}–${formatNumber(Math.round(state.avgSat75))}` : 'varies'}
+            </p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="border-b border-line">
+    <div class="container-editorial py-10 md:py-14">
+      <div class="grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
+        <div>
+          <p class="eyebrow">How it works</p>
+          <h2 class="h2-editorial mt-2">A transparent model, not a black box</h2>
+          <p class="mt-3 max-w-md text-sm leading-relaxed text-ink-2">
+            The calculator weighs your GPA and test score against each college’s published profile. When the live API
+            is available, its score-range check is shown alongside the local estimate.
+          </p>
+          <a href="/methodology/" class="mt-4 inline-block text-[0.72rem] font-semibold text-forest underline decoration-forest/40 underline-offset-2 hover:decoration-forest">
+            Read the full methodology →
+          </a>
+        </div>
+
+        <div class="grid gap-6 sm:grid-cols-3">
+          <div class="border-t border-line-strong pt-4">
+            <p class="stat-number text-3xl text-forest">01</p>
+            <h3 class="mt-2 font-serif text-lg font-medium text-ink">Federal records</h3>
+            <p class="mt-2 text-xs leading-relaxed text-ink-2">
+              Acceptance, enrollment, cost, graduation, and earnings data from IPEDS and the College Scorecard.
+            </p>
+          </div>
+          <div class="border-t border-line-strong pt-4">
+            <p class="stat-number text-3xl text-forest">02</p>
+            <h3 class="mt-2 font-serif text-lg font-medium text-ink">Academic fit</h3>
+            <p class="mt-2 text-xs leading-relaxed text-ink-2">
+              Your GPA and score position within each admitted range, with a small adjustment for AP/IB rigor.
+            </p>
+          </div>
+          <div class="border-t border-line-strong pt-4">
+            <p class="stat-number text-3xl text-forest">03</p>
+            <h3 class="mt-2 font-serif text-lg font-medium text-ink">A balanced list</h3>
+            <p class="mt-2 text-xs leading-relaxed text-ink-2">
+              Safety, Target, and Reach bands make it easier to build a list that is ambitious and sensible.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container-editorial py-10 md:py-14">
+      <div class="grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
+        <div>
+          <p class="eyebrow">Questions</p>
+          <h2 class="h2-editorial mt-2">About the archive and the estimates</h2>
+        </div>
+        <div class="divide-y divide-line border-y border-line">
+          {faqs.map((faq) => (
+            <details class="group py-4">
+              <summary class="flex cursor-pointer list-none items-start justify-between gap-4 font-serif text-lg font-medium text-ink marker:hidden">
+                {faq.question}
+                <span class="mt-0.5 inline-flex size-5 shrink-0 items-center justify-center rounded-full border border-line-strong text-ink-3 transition-transform group-open:rotate-45">
+                  <svg class="size-3" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                    <path d="M6 1.5v9M1.5 6h9" stroke-linecap="round" />
+                  </svg>
+                </span>
+              </summary>
+              <p class="mt-3 max-w-2xl text-sm leading-relaxed text-ink-2">{faq.answer}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
