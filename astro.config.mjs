@@ -16,6 +16,11 @@ export default defineConfig({
   vite: {
     plugins: [tailwindcss()],
   },
+  markdown: {
+    shikiConfig: {
+      theme: 'vitesse-light',
+    },
+  },
   build: {
     format: 'directory',
     inlineStylesheets: 'auto',
