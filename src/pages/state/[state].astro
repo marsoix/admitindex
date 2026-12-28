@@ -1,5 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+import { guidesForState } from '../../lib/blog-links';
 import collegesData from '../../data/colleges.json';
 import metaData from '../../data/colleges.meta.json';
 import type { CollegeMeta, CollegeRecord, StateSummary } from '../../lib/types';
@@ -50,6 +52,11 @@ const mostSelective = sorted.find((college) => college.acceptanceRate !== null) 
 
 const title = `Colleges in ${state.name} (${state.code}) — Acceptance Rates & SAT Scores | AdmitIndex`;
 const description = `Explore ${formatNumber(state.count)} colleges in ${state.name}. Compare acceptance rates, SAT/ACT middle 50%, GPA profiles, and costs, with an admission chance calculator for every campus.`;
+
+const blogBySlug = new Map((await getCollection('blog')).map((post) => [post.id, post]));
+const guides = guidesForState(state.code)
+  .map((slug) => blogBySlug.get(slug))
+  .filter((post): post is NonNullable<typeof post> => Boolean(post));
 
 const baseUrl = Astro.site ?? new URL('https://admitindex.online');
 const jsonLd = {
@@ -201,6 +208,39 @@ const jsonLd = {
         comparable value. Acceptance rates and test ranges can change each cycle.
       </p>
     </section>
+
+    {guides.length > 0 && (
+      <section class="border-t border-line py-8 md:py-10" aria-labelledby="state-guides-heading">
+        <div class="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <p class="eyebrow">From the blog</p>
+            <h2 id="state-guides-heading" class="h2-editorial mt-2 text-[clamp(1.6rem,2.6vw,2.1rem)]">
+              Guides for {state.name} applicants
+            </h2>
+          </div>
+          <a
+            class="text-[0.72rem] font-semibold text-forest underline decoration-forest/40 underline-offset-2 hover:decoration-forest"
+            href="/blog/"
+          >
+            All admissions guides →
+          </a>
+        </div>
+        <div class="mt-5 grid gap-px overflow-hidden rounded-sm border border-line bg-line sm:grid-cols-3">
+          {guides.map((item) => (
+            <a
+              href={`/blog/${item.id}/`}
+              class="group flex flex-col bg-paper p-4 no-underline transition-colors hover:bg-forest-soft"
+            >
+              <span class="eyebrow">{item.data.category}</span>
+              <h3 class="mt-1.5 font-serif text-[1.02rem] font-medium leading-snug text-ink group-hover:text-forest">
+                {item.data.title}
+              </h3>
+              <span class="mt-auto pt-3 text-[0.68rem] font-semibold text-forest">Read the guide →</span>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
 
     <section class="border-t border-line py-8 md:py-10">
       <div class="grid gap-5 md:grid-cols-3">

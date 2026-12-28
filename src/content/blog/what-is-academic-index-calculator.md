@@ -78,7 +78,7 @@ An academic index is a screening and planning tool, not a verdict. Here is where
 - **Scholarship and honors eligibility.** Some merit-scholarship programs and honors colleges use index-style cutoffs to shortlist candidates automatically.
 - **Building a balanced college list.** Counselors use index-style comparisons to sort a student's list into likely *safety*, *target*, and *reach* schools.
 
-That last use is the one you can act on today. On the [AdmitIndex homepage](/), the chance calculator compares your GPA and test scores against the reported SAT range and modeled GPA profile of any college in the archive and returns a transparent safety/target/reach estimate. It is the same academic-index logic, applied to real federal admissions data.
+That last use is the one you can act on today. On the [AdmitIndex homepage](/), the chance calculator compares your GPA and test scores against the reported SAT range and modeled GPA profile of any college in the archive and returns a transparent safety/target/reach estimate. It is the same academic-index logic, applied to real federal admissions data; the [methodology page](/methodology/) documents how the bands and adjustments are produced.
 
 <figure>
   <img src="/blog/images/ai-3-bands.svg" alt="Score band graphic from 0 to 100: Reach is below 30%, Target is 30–69%, and Safety is 70% or higher; a marker at 91 shows that an academic index of 91 lands in the Safety band." width="1200" height="675" loading="lazy" decoding="async" />

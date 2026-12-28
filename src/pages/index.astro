@@ -1,5 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+import { FEATURED_GUIDES } from '../lib/blog-links';
 import Calculator from '../components/react/Calculator';
 import CollegeExplorer from '../components/react/CollegeExplorer';
 import AmazonPicks from '../components/AmazonPicks.astro';
@@ -46,6 +48,11 @@ const featured = featuredNames
   .slice(0, 12);
 
 const topStates = [...meta.states].sort((a, b) => b.count - a.count).slice(0, 8);
+
+const blogBySlug = new Map((await getCollection('blog')).map((post) => [post.id, post]));
+const guides = FEATURED_GUIDES.map((slug) => blogBySlug.get(slug)).filter(
+  (post): post is NonNullable<typeof post> => Boolean(post),
+);
 
 const faqs = [
   {
@@ -254,6 +261,45 @@ const jsonLd = {
             </a>
           ))}
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-b border-line" aria-labelledby="blog-heading">
+    <div class="container-editorial py-10 md:py-14">
+      <div class="flex flex-col justify-between gap-3 md:flex-row md:items-end">
+        <div class="max-w-2xl">
+          <p class="eyebrow">The blog</p>
+          <h2 id="blog-heading" class="h2-editorial mt-2">Admissions, explained</h2>
+          <p class="mt-3 text-sm leading-relaxed text-ink-2 md:text-base">
+            Data-first guides to the formulas and decisions behind the numbers: how the academic index works, what GPA
+            and test scores really open up, and how to read a college's admitted profile.
+          </p>
+        </div>
+        <a href="/blog/" class="shrink-0 text-[0.72rem] font-semibold text-forest underline decoration-forest/40 underline-offset-2 hover:decoration-forest">
+          All articles →
+        </a>
+      </div>
+      <div class="mt-6 grid gap-4 md:grid-cols-3">
+        {guides.map((item) => (
+          <article class="card group flex h-full flex-col p-5 transition-colors hover:border-line-strong">
+            <div class="flex items-center justify-between gap-3">
+              <span class="badge text-forest">{item.data.category}</span>
+              <span class="text-[0.68rem] text-ink-3">Guide</span>
+            </div>
+            <h3 class="h3-editorial mt-3.5">
+              <a href={`/blog/${item.id}/`} class="text-ink no-underline transition-colors group-hover:text-forest">
+                {item.data.title}
+              </a>
+            </h3>
+            <p class="mt-2.5 flex-1 text-sm leading-relaxed text-ink-2">{item.data.description}</p>
+            <p class="mt-4 border-t border-line pt-3 text-[0.68rem]">
+              <a class="font-semibold text-forest hover:underline" href={`/blog/${item.id}/`}>
+                Read the guide →
+              </a>
+            </p>
+          </article>
+        ))}
       </div>
     </div>
   </section>

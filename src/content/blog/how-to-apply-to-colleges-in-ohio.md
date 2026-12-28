@@ -18,10 +18,10 @@ Ohio quietly has one of the most complete college menus in the country: a 46,000
 | Tier | Examples | Acceptance rate | SAT middle 50% |
 | --- | --- | --- | --- |
 | Flagship public | [Ohio State](/college/ohio-state-university-main-campus/) | 60.6% | 1310–1480 |
-| Selective mid-size publics | [Miami](/college/miami-university-oxford/), Cincinnati | 75–85% | 1160–1390 |
-| Regional & urban publics | Ohio University, Kent State, Toledo, Akron, Wright State, Youngstown State, Bowling Green | 59–96% | 900–1300 |
-| Private research | [Case Western Reserve](/college/case-western-reserve-university/), Dayton | 36–66% | 1200–1540 |
-| Liberal arts privates | Denison, Kenyon, Oberlin, Wooster | 17–60% | 1220–1520 |
+| Selective mid-size publics | [Miami](/college/miami-university-oxford/), [Cincinnati](/college/university-of-cincinnati-main-campus/) | 75–85% | 1160–1390 |
+| Regional & urban publics | [Ohio University](/college/ohio-university-main-campus/), [Kent State](/college/kent-state-university-at-kent/), [Toledo](/college/university-of-toledo/), [Akron](/college/university-of-akron-main-campus/), [Wright State](/college/wright-state-university-main-campus/), [Youngstown State](/college/youngstown-state-university/), [Bowling Green](/college/bowling-green-state-university-main-campus/) | 59–96% | 900–1300 |
+| Private research | [Case Western Reserve](/college/case-western-reserve-university/), [Dayton](/college/university-of-dayton/) | 36–66% | 1200–1540 |
+| Liberal arts privates | [Denison](/college/denison-university/), [Kenyon](/college/kenyon-college/), [Oberlin](/college/oberlin-college/), [Wooster](/college/the-college-of-wooster/) | 17–60% | 1220–1520 |
 
 Two things surprise out-of-state observers. First, Ohio State — a school with national-brand football and a top engineering college — admits 60% of applicants. Second, Denison (17.4%) is more selective than most Ivy-adjacent publics. Ohio's list punishes assumptions; always read the [state table](/state/oh/) before you rank schools by "feel."
 
@@ -34,18 +34,18 @@ Two things surprise out-of-state observers. First, Ohio State — a school with 
 
 | College | Rate | SAT middle 50% | ACT middle 50% | Net price after aid |
 | --- | --- | --- | --- | --- |
-| Ohio State (Columbus) | 60.6% | 1310–1480 | 28–32 | $17,269 |
-| Case Western Reserve | 36.5% | 1430–1540 | 32–34 | $44,622 |
-| Miami University | 75.4% | 1220–1390 | 25–30 | $29,447 |
-| Cincinnati | 85.3% | 1160–1370 | 24–29 | $24,917 |
-| Dayton | 65.5% | 1200–1380 | 25–31 | $30,366 |
-| Ohio University | 85.0% | 1090–1290 | 22–28 | $20,666 |
-| Kent State | 86.3% | 1010–1240 | 18–25 | $20,294 |
-| Toledo | 92.0% | 1100–1300 | 23–29 | $16,406 |
-| Bowling Green | 81.0% | 1000–1210 | 19–26 | $21,453 |
-| Akron | 59.7% | 900–1190 | 17–25 | $13,072 |
-| Wright State | 96.3% | n/a | n/a | $13,715 |
-| Youngstown State | 84.5% | 1010–1230 | 19–25 | $9,161 |
+| [Ohio State](/college/ohio-state-university-main-campus/) (Columbus) | 60.6% | 1310–1480 | 28–32 | $17,269 |
+| [Case Western Reserve](/college/case-western-reserve-university/) | 36.5% | 1430–1540 | 32–34 | $44,622 |
+| [Miami University](/college/miami-university-oxford/) | 75.4% | 1220–1390 | 25–30 | $29,447 |
+| [Cincinnati](/college/university-of-cincinnati-main-campus/) | 85.3% | 1160–1370 | 24–29 | $24,917 |
+| [Dayton](/college/university-of-dayton/) | 65.5% | 1200–1380 | 25–31 | $30,366 |
+| [Ohio University](/college/ohio-university-main-campus/) | 85.0% | 1090–1290 | 22–28 | $20,666 |
+| [Kent State](/college/kent-state-university-at-kent/) | 86.3% | 1010–1240 | 18–25 | $20,294 |
+| [Toledo](/college/university-of-toledo/) | 92.0% | 1100–1300 | 23–29 | $16,406 |
+| [Bowling Green](/college/bowling-green-state-university-main-campus/) | 81.0% | 1000–1210 | 19–26 | $21,453 |
+| [Akron](/college/university-of-akron-main-campus/) | 59.7% | 900–1190 | 17–25 | $13,072 |
+| [Wright State](/college/wright-state-university-main-campus/) | 96.3% | n/a | n/a | $13,715 |
+| [Youngstown State](/college/youngstown-state-university/) | 84.5% | 1010–1230 | 19–25 | $9,161 |
 
 Net price is the number most families skip and regret. Miami's sticker price sits near $40k, but its average net price after aid is $29,447 — and Youngstown State's is $9,161. Every [Ohio profile](/state/oh/) in the archive lists both.
 

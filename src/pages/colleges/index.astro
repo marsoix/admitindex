@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { FEATURED_GUIDES, GUIDE_LABELS } from '../../lib/blog-links';
 import collegesData from '../../data/colleges.json';
 import metaData from '../../data/colleges.meta.json';
 import type { CollegeMeta, CollegeRecord } from '../../lib/types';
@@ -95,6 +96,24 @@ const jsonLd = {
         </aside>
       </div>
     </header>
+
+    <nav aria-label="Admissions guides" class="flex flex-wrap items-baseline gap-x-5 gap-y-2 border-b border-line py-3.5 text-[0.72rem]">
+      <span class="eyebrow">Guides</span>
+      {FEATURED_GUIDES.map((slug) => (
+        <a
+          class="font-semibold text-forest underline decoration-forest/40 underline-offset-2 hover:decoration-forest"
+          href={`/blog/${slug}/`}
+        >
+          {GUIDE_LABELS[slug]}
+        </a>
+      ))}
+      <a
+        class="font-semibold text-ink-2 underline decoration-line-strong underline-offset-2 hover:text-forest"
+        href="/blog/"
+      >
+        All articles →
+      </a>
+    </nav>
 
     <section class="py-8 md:py-10" aria-labelledby="directory-heading">
       <div class="flex items-end justify-between gap-4">

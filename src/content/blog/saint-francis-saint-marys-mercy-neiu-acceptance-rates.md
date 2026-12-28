@@ -8,10 +8,11 @@ tags: ["Saint Francis", "Saint Mary's", "Mercy", "NEIU", "acceptance rates"]
 relatedColleges:
   - saint-francis-university
   - saint-marys-college
+  - mercy-university
   - northeastern-illinois-university
 ---
 
-Four small schools, four very different answers to the same question: what does it take to get in? Saint Francis, Saint Mary's, Mercy, and Northeastern Illinois show up in search together because they're all in that curious middle band — accessible but not automatic, small, and often overlooked in conversations dominated by flagships. Here's how each one actually reads an application.
+Four small schools, four very different answers to the same question: what does it take to get in? [Saint Francis](/college/saint-francis-university/), [Saint Mary's](/college/saint-marys-college/), [Mercy](/college/mercy-university/), and [Northeastern Illinois](/college/northeastern-illinois-university/) show up in search together because they're all in that curious middle band — accessible but not automatic, small, and often overlooked in conversations dominated by flagships. Here's how each one actually reads an application.
 
 <figure>
   <img src="/blog/images/four-1-cards.svg" alt="Four profile cards comparing acceptance rates: Saint Francis University in Loretto, Pennsylvania at 76.8%; Saint Mary's College in Notre Dame, Indiana at 76.0%; Mercy University in Dobbs Ferry, New York at 85.8%; and Northeastern Illinois University in Chicago at 74.6%." width="1200" height="675" loading="lazy" decoding="async" />
@@ -40,7 +41,7 @@ All figures from the federal IPEDS/College Scorecard archive (2024 cycle); every
 
 ## Saint Francis University — the mountains of Pennsylvania
 
-Saint Francis sits in Loretto, Pennsylvania — a hilltop campus of about 1,500 undergraduates run by the Franciscan order, and one of the oldest Catholic universities in the country. Its 76.8% acceptance rate tells you admission is likely; its middle-50% ranges (SAT 1050–1230, ACT 21–27) tell you the admitted class is genuinely varied.
+[Saint Francis University](/college/saint-francis-university/) sits in Loretto, Pennsylvania — a hilltop campus of about 1,500 undergraduates run by the Franciscan order, and one of the oldest Catholic universities in the country. Its 76.8% acceptance rate tells you admission is likely; its middle-50% ranges (SAT 1050–1230, ACT 21–27) tell you the admitted class is genuinely varied.
 
 What the tables don't show: **small-college economics**. A 1,557-student campus where faculty know names produces a 76.8% graduation rate — the same percentage as its acceptance rate, coincidentally, and a strong one for this student profile. Programs in physical therapy, physician assistant studies, and other health sciences carry the school's reputation; merit scholarships are broad, and the net price ($28,219) reflects routine discounting off a $61k sticker.
 
@@ -48,7 +49,7 @@ Who fits: a student who wants a defined professional track (health sciences espe
 
 ## Saint Mary's College — the women's college next to Notre Dame
 
-Saint Mary's is a women's college in Notre Dame, Indiana, literally across the street from the University of Notre Dame — students share classes, clubs, and a campus culture with a top-25 research university while belonging to a 1,458-student college of their own. The 76% acceptance rate understates the academic profile: the SAT middle 50% (1130–1325) and ACT band (26–30) sit noticeably higher than Saint Francis's.
+[Saint Mary's College](/college/saint-marys-college/) is a women's college in Notre Dame, Indiana, literally across the street from the [University of Notre Dame](/college/university-of-notre-dame/) — students share classes, clubs, and a campus culture with a top-25 research university while belonging to a 1,458-student college of their own. The 76% acceptance rate understates the academic profile: the SAT middle 50% (1130–1325) and ACT band (26–30) sit noticeably higher than Saint Francis's.
 
 Admissions here reward the standard portfolio — solid grades, a genuine interest in the college's mission — and the test-optional policy means GPA carries the weight for students who withhold scores. The net price ($25,741) is among the lowest of any private women's college in the Midwest, and outcomes flow heavily into nursing, business, and graduate programs at — not coincidentally — Notre Dame itself.
 
@@ -56,7 +57,7 @@ A practical note: "Saint Mary's" is one of the most duplicated names in American
 
 ## Mercy University — the New York commuter option
 
-Mercy (formerly Mercy College) in Dobbs Ferry, New York, has grown into a 5,700-student university serving a heavily first-generation, commuter, and working-adult population across Westchester and the Bronx. Its 85.8% acceptance rate and test-blind policy make it one of the most accessible private options in the New York metro.
+[Mercy University](/college/mercy-university/) (formerly Mercy College) in Dobbs Ferry, New York, has grown into a 5,700-student university serving a heavily first-generation, commuter, and working-adult population across Westchester and the Bronx. Its 85.8% acceptance rate and test-blind policy make it one of the most accessible private options in the New York metro.
 
 The trade-offs are visible in the numbers: a 45.1% graduation rate reflects a student body balancing jobs and family, not a campus weakness. What Mercy offers in exchange is price — **$15,093 average net price** is remarkable for a private college twenty-five miles from Manhattan — plus strong nursing, health sciences, and business programs with evening and online flexibility.
 
@@ -64,7 +65,7 @@ Who fits: New York-area students who need flexibility, want a private-college su
 
 ## Northeastern Illinois University — the Chicago public
 
-NEIU is Chicago's quiet public university: a 3,982-student campus on the North Side serving one of the most diverse student bodies of any public in the Midwest — a majority-minority institution where many students work full-time. Admission is 74.6%, the policy is test-blind (scores aren't read even if submitted), and the modeled GPA profile is roughly 2.9–3.3.
+[Northeastern Illinois University](/college/northeastern-illinois-university/) (NEIU) is Chicago's quiet public university: a 3,982-student campus on the North Side serving one of the most diverse student bodies of any public in the Midwest — a majority-minority institution where many students work full-time. Admission is 74.6%, the policy is test-blind (scores aren't read even if submitted), and the modeled GPA profile is roughly 2.9–3.3.
 
 The headline number is the net price: **$9,377** — the lowest of these four schools by a wide margin, and one of the lowest in Illinois. The graduation rate (25.2%) needs the same context Mercy's does: NEIU's population transfers in and out constantly, attends part-time, and the federal rate measures only first-time full-time students. For students who do finish, the education is a Chicago public degree at a community-college-adjacent price.
 
@@ -83,5 +84,7 @@ When the acceptance rates cluster in the 75–86% range, the rates stop being th
   <img src="/blog/images/four-3-grad.svg" alt="Horizontal bar chart of graduation rates: Saint Francis University 76.8%, Saint Mary's College 74.8%, Mercy University 45.1% and Northeastern Illinois University 25.2%, measured for the first-time, full-time cohort." width="1200" height="675" loading="lazy" decoding="async" />
   <figcaption>Graduation rate is a fit signal, not a quality score: it reflects who each campus serves and how they attend.</figcaption>
 </figure>
+
+If you're widening the search beyond these four, two Catholic options come up often in the same conversations: [DePaul University](/college/depaul-university/) in Chicago (75.9% acceptance) and the [University of Dallas](/college/university-of-dallas/) in Irving, Texas (53.4%).
 
 Run any of the four through the [chance calculator](/#calculator) with your own GPA and test scores, or compare them against the full [college directory](/colleges/).

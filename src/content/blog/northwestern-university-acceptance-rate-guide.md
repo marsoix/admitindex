@@ -61,11 +61,11 @@ Northwestern's middle 50% — SAT 1510–1570, ACT 33–35 — is the classic to
 
 | University | Acceptance rate | SAT middle 50% | Net price |
 | --- | --- | --- | --- |
-| University of Chicago | 4.5% | 1510–1580 | $16,776 |
-| Northwestern | 7.7% | 1510–1570 | $34,420 |
-| Notre Dame | 11.3% | 1455–1560 | $25,339 |
-| Washington University in St. Louis | 12.1% | 1500–1570 | $13,360 |
-| Michigan | 15.6% | 1360–1530 | $14,362 |
+| [University of Chicago](/college/university-of-chicago/) | 4.5% | 1510–1580 | $16,776 |
+| [Northwestern](/college/northwestern-university/) | 7.7% | 1510–1570 | $34,420 |
+| [Notre Dame](/college/university-of-notre-dame/) | 11.3% | 1455–1560 | $25,339 |
+| [Washington University in St. Louis](/college/washington-university-in-st-louis/) | 12.1% | 1500–1570 | $13,360 |
+| [Michigan](/college/university-of-michigan-ann-arbor/) | 15.6% | 1360–1530 | $14,362 |
 
 Chicago and Northwestern are twenty-four miles apart and two different admissions worlds — a 4.5% rate versus 7.7% — with nearly identical score bands. For Midwest applicants building a list, the useful insight is that **Notre Dame and WashU sit just below Northwestern in rate but share most of its score band**, which makes them the natural targets around a Northwestern reach. Michigan, whose ACT band (31–34) nearly reaches Northwestern's, is the strongest "flagship version of the same experience" backup in the region.
 

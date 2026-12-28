@@ -26,7 +26,20 @@ const collegeIndex = new Map(colleges.map((college) => [college.slug, college]))
 const relatedColleges = (post.data.relatedColleges ?? [])
   .map((slug) => collegeIndex.get(slug))
   .filter((college): college is CollegeRecord => Boolean(college))
-  .slice(0, 3);
+  .slice(0, 4);
+
+// Related reading: same category counts double, shared tags break ties.
+const morePosts = (await getCollection('blog'))
+  .filter((candidate) => candidate.id !== post.id)
+  .map((candidate) => ({
+    post: candidate,
+    score:
+      (candidate.data.category === post.data.category ? 2 : 0) +
+      candidate.data.tags.filter((tag) => post.data.tags.includes(tag)).length,
+  }))
+  .sort((a, b) => b.score - a.score || b.post.data.pubDate.valueOf() - a.post.data.pubDate.valueOf())
+  .slice(0, 3)
+  .map((item) => item.post);
 
 const site = Astro.site ?? new URL('https://admitindex.online');
 const canonical = `/blog/${post.id}/`;
@@ -123,7 +136,9 @@ const jsonLd = {
         </h2>
 
         {relatedColleges.length > 0 ? (
-          <div class="mt-5 grid gap-3 sm:grid-cols-3">
+          <div
+            class={`mt-5 grid gap-3 ${relatedColleges.length > 3 ? 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-4' : 'sm:grid-cols-3'}`}
+          >
             {relatedColleges.map((college) => (
               <a
                 href={`/college/${college.slug}/`}
@@ -153,5 +168,43 @@ const jsonLd = {
         </div>
       </section>
     </aside>
+
+    {morePosts.length > 0 && (
+      <section class="mt-12 border-t border-line pt-8" aria-labelledby="more-posts-heading">
+        <div class="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <p class="eyebrow">Keep reading</p>
+            <h2 id="more-posts-heading" class="h2-editorial mt-2 text-[clamp(1.6rem,2.6vw,2.1rem)]">More from the blog</h2>
+          </div>
+          <a
+            class="text-[0.72rem] font-semibold text-forest underline decoration-forest/40 underline-offset-2 hover:decoration-forest"
+            href="/blog/"
+          >
+            All articles →
+          </a>
+        </div>
+        <div class="mt-5 grid gap-4 sm:grid-cols-3">
+          {morePosts.map((item) => (
+            <article class="card group flex h-full flex-col p-5 transition-colors hover:border-line-strong">
+              <div class="flex items-center justify-between gap-3">
+                <span class="badge text-forest">{item.data.category}</span>
+                <time class="text-[0.68rem] text-ink-3" datetime={item.data.pubDate.toISOString()}>
+                  {formatDate(item.data.pubDate)}
+                </time>
+              </div>
+              <h3 class="h3-editorial mt-3.5">
+                <a href={`/blog/${item.id}/`} class="text-ink no-underline transition-colors group-hover:text-forest">
+                  {item.data.title}
+                </a>
+              </h3>
+              <p class="mt-2.5 flex-1 text-sm leading-relaxed text-ink-2">{item.data.description}</p>
+              <p class="mt-4 border-t border-line pt-3 text-[0.68rem]">
+                <a class="font-semibold text-forest hover:underline" href={`/blog/${item.id}/`}>Read article →</a>
+              </p>
+            </article>
+          ))}
+        </div>
+      </section>
+    )}
   </div>
 </BaseLayout>

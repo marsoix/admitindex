@@ -54,9 +54,9 @@ Codes occasionally change when campuses rename or reorganize, so if you find a c
 
 Large state systems are code traps. Scores sent to the wrong campus code usually can't be redirected — you pay for a new report. Watch for these:
 
-- **UT Austin (6882) vs. UT Dallas vs. UT Arlington vs. UT El Paso.** All "University of Texas," all different codes, all separate admissions offices.
-- **Texas A&M College Station vs. A&M campuses at Corpus Christi, Kingsville, San Antonio, and the rest.** [College Station](/college/texas-a-and-m-university-college-station/) is its own code.
-- **University of Houston vs. University of Houston–Downtown and Clear Lake.** Three codes, three admission decisions.
+- **UT Austin (6882) vs. [UT Dallas](/college/the-university-of-texas-at-dallas/) vs. [UT Arlington](/college/the-university-of-texas-at-arlington/) vs. UT El Paso.** All "University of Texas," all different codes, all separate admissions offices.
+- **Texas A&M College Station vs. A&M campuses at [Corpus Christi](/college/texas-a-and-m-university-corpus-christi/), [Kingsville](/college/texas-a-and-m-university-kingsville/), [San Antonio](/college/texas-a-and-m-university-san-antonio/), and the rest.** [College Station](/college/texas-a-and-m-university-college-station/) is its own code.
+- **[University of Houston](/college/university-of-houston/) vs. [University of Houston–Downtown](/college/university-of-houston-downtown/) and Clear Lake.** Three codes, three admission decisions.
 - **CUNY and SUNY in New York**, where a single search for "college" returns dozens of campuses.
 
 The search interfaces do try to help — they show city and state next to each result. Slow down for the two seconds it takes to read them.

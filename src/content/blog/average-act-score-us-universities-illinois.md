@@ -19,20 +19,20 @@ All ranges below come from the federal College Scorecard archive behind AdmitInd
 
 | University | Acceptance rate | ACT middle 50% | SAT middle 50% |
 | --- | --- | --- | --- |
-| Harvard | 3.7% | 34–36 | 1510–1580 |
-| MIT | 4.6% | 34–36 | 1520–1580 |
-| Yale | 3.9% | 33–35 | 1470–1570 |
-| University of Chicago | 4.5% | 34–35 | 1510–1580 |
-| Northwestern | 7.7% | 33–35 | 1510–1570 |
-| Duke | 5.7% | 34–35 | 1500–1570 |
-| Johns Hopkins | 6.4% | 34–36 | 1520–1570 |
-| Notre Dame | 11.3% | 33–35 | 1455–1560 |
-| Georgetown | 12.9% | 31–35 | 1390–1550 |
-| Michigan | 15.6% | 31–34 | 1360–1530 |
-| UVA | 16.8% | 32–35 | 1410–1540 |
-| **UIUC** | **42.4%** | **30–34** | **1310–1520** |
-| Wisconsin–Madison | 45.2% | 29–33 | 1380–1520 |
-| Indiana Bloomington | 78.2% | 27–33 | 1170–1400 |
+| [Harvard](/college/harvard-university/) | 3.7% | 34–36 | 1510–1580 |
+| [MIT](/college/massachusetts-institute-of-technology/) | 4.6% | 34–36 | 1520–1580 |
+| [Yale](/college/yale-university/) | 3.9% | 33–35 | 1470–1570 |
+| [University of Chicago](/college/university-of-chicago/) | 4.5% | 34–35 | 1510–1580 |
+| [Northwestern](/college/northwestern-university/) | 7.7% | 33–35 | 1510–1570 |
+| [Duke](/college/duke-university/) | 5.7% | 34–35 | 1500–1570 |
+| [Johns Hopkins](/college/johns-hopkins-university/) | 6.4% | 34–36 | 1520–1570 |
+| [Notre Dame](/college/university-of-notre-dame/) | 11.3% | 33–35 | 1455–1560 |
+| [Georgetown](/college/georgetown-university/) | 12.9% | 31–35 | 1390–1550 |
+| [Michigan](/college/university-of-michigan-ann-arbor/) | 15.6% | 31–34 | 1360–1530 |
+| [UVA](/college/university-of-virginia-main-campus/) | 16.8% | 32–35 | 1410–1540 |
+| [**UIUC**](/college/university-of-illinois-urbana-champaign/) | **42.4%** | **30–34** | **1310–1520** |
+| [Wisconsin–Madison](/college/university-of-wisconsin-madison/) | 45.2% | 29–33 | 1380–1520 |
+| [Indiana Bloomington](/college/indiana-university-bloomington/) | 78.2% | 27–33 | 1170–1400 |
 
 One pattern jumps out immediately: the ACT band is **not** proportional to the acceptance rate. Michigan admits 15.6% of applicants and UIUC admits 42.4%, yet their ACT ranges barely differ. Selective schools reject thousands of qualified applicants; a wide-open acceptance rate does not mean low standards.
 
@@ -74,14 +74,16 @@ The University of Illinois Urbana-Champaign is the case study people ask about m
 
 ## The Illinois public ladder
 
-If you're building an Illinois list, these five campuses cover nearly every profile:
+If you're building an Illinois list, these campuses cover nearly every profile:
 
 | Campus | Acceptance rate | ACT middle 50% | SAT middle 50% | Policy |
 | --- | --- | --- | --- | --- |
 | [UIUC](/college/university-of-illinois-urbana-champaign/) | 42.4% | 30–34 | 1310–1520 | Scores considered |
 | [UIC](/college/university-of-illinois-chicago/) | 77.4% | 25–31 | 1130–1350 | Scores considered |
-| Illinois State | 88.1% | 21–27 | 990–1210 | Scores considered |
-| Northern Illinois | 69.8% | n/a | n/a | Test-blind |
+| [Illinois State](/college/illinois-state-university/) | 88.1% | 21–27 | 990–1210 | Scores considered |
+| [DePaul](/college/depaul-university/) | 75.9% | 25–31 | 1140–1330 | Scores considered |
+| [Loyola Chicago](/college/loyola-university-chicago/) | 81.6% | 27–32 | 1170–1360 | Scores considered |
+| [Northern Illinois](/college/northern-illinois-university/) | 69.8% | n/a | n/a | Test-blind |
 | [Northeastern Illinois](/college/northeastern-illinois-university/) | 74.6% | n/a | n/a | Test-blind |
 
 The step down from UIUC to UIC is larger in acceptance rate than in academics — UIC's honors college and STEM programs routinely place students into the same graduate and professional pipelines. Don't treat the 77% rate as a quality score; it's a volume score.

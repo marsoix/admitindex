@@ -48,15 +48,15 @@ You're competitive nearly everywhere, and the question becomes *which* selective
 
 ### If your GPA is 3.5–3.7
 
-This is the sweet spot of American admissions: you're above the admitted profile at most strong state flagships and in range at many highly ranked privates. Purdue (acceptance rate in the 50s, SAT mid-1200s to 1400s), Indiana, and similar large publics are realistic targets. The Ivies remain reaches — they'd be reaches with a 4.0 too — but your list has genuine depth here.
+This is the sweet spot of American admissions: you're above the admitted profile at most strong state flagships and in range at many highly ranked privates. [Purdue](/college/purdue-university-main-campus/) (49.9% acceptance, SAT 1200–1480) and [Indiana](/college/indiana-university-bloomington/) (78.2%, SAT 1170–1400) are realistic targets — though note that Purdue currently requires test scores. Test-optional liberal arts colleges read the transcript closely without asking for scores at all; [Lewis & Clark](/college/lewis-and-clark-college/) in Portland (78.5% acceptance) is a good example. The Ivies remain reaches — they'd be reaches with a 4.0 too — but your list has genuine depth here.
 
 ### If your GPA is 3.0–3.4
 
-Plenty of very good colleges admit students in this band as their *middle*. Miami University (75% acceptance, SAT 1220–1390), Cincinnati, Arizona, Kansas, and dozens of directional publics fit comfortably. The mistake students with this GPA make is applying only to 10%-admission-name brands and one backup. The right move is finding the schools where 3.2 is normal — and there are hundreds.
+Plenty of very good colleges admit students in this band as their *middle*. [Miami University](/college/miami-university-oxford/) (75.4% acceptance, SAT 1220–1390), [Cincinnati](/college/university-of-cincinnati-main-campus/) (85.3%), [Arizona](/college/university-of-arizona/) (86.1%) and [Kansas](/college/university-of-kansas/) (93.5%) fit comfortably, and so do private options such as [Belmont University](/college/belmont-university/) in Nashville (95.3%, SAT 1160–1350). The mistake students with this GPA make is applying only to 10%-admission-name brands and one backup. The right move is finding the schools where 3.2 is normal — and there are hundreds.
 
 ### If your GPA is 2.5–2.9
 
-You still have real options: open-admission-leaning publics, many private colleges that read applications holistically, and community college transfer paths that end at the same bachelor's degree. Look at admitted-class ranges rather than marketing. A school like [Liberty](/college/liberty-university/) admits 99% of applicants; dozens of others admit 80%+ and don't require tests at all.
+You still have real options: open-admission-leaning publics, many private colleges that read applications holistically, and community college transfer paths that end at the same bachelor's degree. Look at admitted-class ranges rather than marketing. A school like [Liberty](/college/liberty-university/) admits 99% of applicants; dozens of others admit 80%+ and don't require tests at all. Specialty institutions belong on this list too — the [Culinary Institute of America](/college/culinary-institute-of-america/) in Hyde Park, New York, admits 91.1% of applicants and doesn't use test scores.
 
 ### If your GPA is below 2.5
 

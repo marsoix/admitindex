@@ -14,8 +14,8 @@ const topStates = [
 
 <footer class="mt-20 border-t border-line bg-paper-2">
   <div class="container-editorial py-10 md:py-14">
-    <div class="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
-      <div>
+    <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.35fr_0.9fr_0.9fr_1.05fr]">
+      <div class="md:col-span-2 lg:col-span-1">
         <a href="/" class="font-serif text-2xl font-medium tracking-[-0.03em] text-ink no-underline">AdmitIndex</a>
         <p class="mt-3 max-w-md text-sm leading-relaxed text-ink-2">
           An independent, static-first archive of U.S. college admissions data and a transparent chance calculator.
@@ -44,6 +44,18 @@ const topStates = [
             <li><a class="footer-link" href={`/state/${code.toLowerCase()}/`}>{name}</a></li>
           ))}
           <li><a class="footer-link" href="/states/">All states →</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <p class="eyebrow">Guides</p>
+        <ul class="mt-4 space-y-2.5">
+          <li><a class="footer-link" href="/blog/what-is-academic-index-calculator/">Academic index calculator</a></li>
+          <li><a class="footer-link" href="/blog/what-colleges-can-i-get-into-gpa-sat-act-guide/">What colleges can I get into?</a></li>
+          <li><a class="footer-link" href="/blog/college-gpa-requirements-beyond-acceptance-rate/">GPA requirements explained</a></li>
+          <li><a class="footer-link" href="/blog/how-to-apply-to-colleges-in-ohio/">Applying in Ohio</a></li>
+          <li><a class="footer-link" href="/blog/average-act-score-us-universities-illinois/">Average ACT &amp; SAT scores</a></li>
+          <li><a class="footer-link" href="/blog/">All articles →</a></li>
         </ul>
       </div>
     </div>

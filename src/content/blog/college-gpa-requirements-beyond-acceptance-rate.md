@@ -74,6 +74,8 @@ The test-optional era reshuffled GPA's weight. When a school stops reading score
   <figcaption>A rising line — 2.9 to 3.6 across four years — is the same 3.25 average as a flat transcript, and reads completely differently.</figcaption>
 </figure>
 
+Specialty institutions read applications on different signals altogether. The [Culinary Institute of America](/college/culinary-institute-of-america/) in Hyde Park, New York — the culinary school behind a large share of the country's working chefs — admits 91.1% of applicants and does not use SAT or ACT scores at all. [Belmont University](/college/belmont-university/) in Nashville (95.3% acceptance) is test-blind in the same way, and weighs portfolios and auditions alongside coursework for its music and creative programs.
+
 ## What to do with a GPA below the school's range
 
 The archive's data points to the levers that actually move these files:
