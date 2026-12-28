@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img">
+  <defs>
+    <radialGradient id="vg" cx="46%" cy="38%" r="82%">
+      <stop offset="0%" stop-color="#fdfcfa"/><stop offset="100%" stop-color="#f4f0e8"/>
+    </radialGradient>
+    <pattern id="grain" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#c9c0b0" opacity="0.28"/>
+    </pattern>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#57534b"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="675" fill="#faf8f5"/>
+  <rect width="1200" height="675" fill="url(#vg)"/>
+  <rect width="1200" height="675" fill="url(#grain)"/>
+  <rect x="26" y="26" width="1148" height="623" fill="none" stroke="#ded7ca" stroke-width="1.5"/>
+  <text x="90" y="80" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" letter-spacing="3.4" fill="#857e72">THE NUMBERS</text>
+  <text x="90" y="136" font-family="'Newsreader', Georgia, 'Times New Roman', serif" font-size="46" font-weight="500" letter-spacing="-0.8" fill="#141413">UT Austin's two codes</text>
+  <text x="90" y="172" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="20" font-weight="450" fill="#57534b">Two testing agencies, two catalogs, two different numbers — the same university.</text>
+  <line x1="90" y1="190" x2="1110" y2="190" stroke="#ded7ca" stroke-width="1.2"/>
+  <rect x="150" y="222" width="900" height="318" rx="20" fill="#ffffff" stroke="#c9c0b0" stroke-width="2"/><line x1="736" y1="246" x2="736" y2="516" stroke="#c9c0b0" stroke-width="2" stroke-dasharray="4 9"/><circle cx="736" cy="222" r="15" fill="#f4f0e9" stroke="#c9c0b0" stroke-width="2"/><circle cx="736" cy="540" r="15" fill="#f4f0e9" stroke="#c9c0b0" stroke-width="2"/><text x="190" y="278" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#857e72" letter-spacing="2.2">THE UNIVERSITY OF TEXAS AT AUSTIN</text><text x="190" y="334" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="21" font-weight="500" fill="#57534b">SAT · College Board code</text><text x="186" y="452" font-family="'Newsreader', Georgia, 'Times New Roman', serif" font-size="114" font-weight="500" fill="#141413">6882</text><text x="190" y="502" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" font-weight="500" fill="#857e72">CEEB code</text><text x="770" y="334" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="21" font-weight="500" fill="#57534b">ACT code</text><text x="766" y="452" font-family="'Newsreader', Georgia, 'Times New Roman', serif" font-size="114" font-weight="500" fill="#1b4332">4112</text><text x="770" y="502" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" font-weight="500" fill="#857e72">ACT, Inc.</text><text x="600" y="582" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" font-weight="500" fill="#857e72" text-anchor="middle">Re-verify codes on each testing agency’s lookup before sending scores.</text>
+  <line x1="90" y1="614" x2="1110" y2="614" stroke="#ded7ca" stroke-width="1"/>
+  <text x="90" y="640" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" letter-spacing="2.6" fill="#857e72">ADMITINDEX · U.S. ADMISSIONS ARCHIVE</text>
+  <text x="1110" y="640" text-anchor="end" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" font-weight="500" fill="#857e72">admitindex.online</text>
+</svg>

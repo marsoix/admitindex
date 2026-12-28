@@ -13,16 +13,16 @@ const links = [
 
 <header class="border-b border-line bg-paper/95">
   <div class="container-editorial">
-    <div class="flex items-center justify-between gap-6 py-4">
-      <a href="/" class="group flex min-w-0 items-baseline gap-3 no-underline">
-        <span class="font-serif text-[1.7rem] font-medium leading-none tracking-[-0.04em] text-ink">AdmitIndex</span>
-        <span class="hidden text-[0.62rem] font-medium uppercase leading-tight tracking-[0.16em] text-ink-3 sm:block">
+    <div class="flex items-center justify-between gap-3 py-4 sm:gap-6">
+      <a href="/" class="group flex shrink-0 items-baseline gap-3 no-underline">
+        <span class="font-serif text-[1.5rem] font-medium leading-none tracking-[-0.04em] text-ink sm:text-[1.7rem]">AdmitIndex</span>
+        <span class="hidden text-[0.62rem] font-medium uppercase leading-tight tracking-[0.16em] text-ink-3 lg:block">
           U.S. Admissions Archive
         </span>
       </a>
 
-      <div class="flex items-center gap-3">
-        <nav aria-label="Primary" class="no-scrollbar -mx-1 flex max-w-[62vw] items-center gap-5 overflow-x-auto px-1 md:max-w-none md:gap-6">
+      <div class="flex min-w-0 items-center gap-2 sm:gap-3">
+        <nav aria-label="Primary" class="no-scrollbar -mx-1 flex min-w-0 max-w-[calc(100vw-15rem)] items-center gap-5 overflow-x-auto px-1 sm:max-w-[52vw] md:max-w-none md:gap-6">
           {links.map((link) => (
             <a
               class="nav-link"

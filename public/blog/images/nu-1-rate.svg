@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img">
+  <defs>
+    <radialGradient id="vg" cx="46%" cy="38%" r="82%">
+      <stop offset="0%" stop-color="#fdfcfa"/><stop offset="100%" stop-color="#f4f0e8"/>
+    </radialGradient>
+    <pattern id="grain" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#c9c0b0" opacity="0.28"/>
+    </pattern>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#57534b"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="675" fill="#faf8f5"/>
+  <rect width="1200" height="675" fill="url(#vg)"/>
+  <rect width="1200" height="675" fill="url(#grain)"/>
+  <rect x="26" y="26" width="1148" height="623" fill="none" stroke="#ded7ca" stroke-width="1.5"/>
+  <text x="90" y="80" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" letter-spacing="3.4" fill="#857e72">THE HEADLINE NUMBER</text>
+  <text x="90" y="142" font-family="'Newsreader', Georgia, 'Times New Roman', serif" font-size="46" font-weight="500" letter-spacing="-0.8" fill="#141413">Northwestern: 1 in 13</text>
+  
+  <line x1="90" y1="166" x2="1110" y2="166" stroke="#ded7ca" stroke-width="1.2"/>
+  <text x="104" y="420" font-family="'Newsreader', Georgia, 'Times New Roman', serif" font-size="158" font-weight="500" fill="#141413">7.7%</text><text x="116" y="474" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="29" font-weight="600" fill="#57534b">acceptance rate</text><text x="116" y="506" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" font-weight="500" fill="#857e72">2024 admissions cycle · federal data</text><line x1="560" y1="214" x2="560" y2="552" stroke="#ded7ca" stroke-width="1.2"/><circle cx="650" cy="314" r="25" fill="#ece5d9" stroke="#c9c0b0" stroke-width="1.5"/><circle cx="718" cy="314" r="25" fill="#ece5d9" stroke="#c9c0b0" stroke-width="1.5"/><circle cx="786" cy="314" r="25" fill="#ece5d9" stroke="#c9c0b0" stroke-width="1.5"/><circle cx="854" cy="314" r="25" fill="#1b4332"/><circle cx="922" cy="314" r="25" fill="#ece5d9" stroke="#c9c0b0" stroke-width="1.5"/><circle cx="990" cy="314" r="25" fill="#ece5d9" stroke="#c9c0b0" stroke-width="1.5"/><circle cx="1058" cy="314" r="25" fill="#ece5d9" stroke="#c9c0b0" stroke-width="1.5"/><circle cx="684" cy="396" r="25" fill="#ece5d9" stroke="#c9c0b0" stroke-width="1.5"/><circle cx="752" cy="396" r="25" fill="#ece5d9" stroke="#c9c0b0" stroke-width="1.5"/><circle cx="820" cy="396" r="25" fill="#ece5d9" stroke="#c9c0b0" stroke-width="1.5"/><circle cx="888" cy="396" r="25" fill="#ece5d9" stroke="#c9c0b0" stroke-width="1.5"/><circle cx="956" cy="396" r="25" fill="#ece5d9" stroke="#c9c0b0" stroke-width="1.5"/><circle cx="1024" cy="396" r="25" fill="#ece5d9" stroke="#c9c0b0" stroke-width="1.5"/><circle cx="660" cy="466" r="8" fill="#1b4332"/><text x="676" y="472" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="18" font-weight="500" fill="#57534b">admitted</text><circle cx="812" cy="466" r="8" fill="#ece5d9" stroke="#c9c0b0" stroke-width="1.5"/><text x="828" y="472" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="18" font-weight="500" fill="#57534b">not admitted</text><text x="650" y="526" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="20" font-weight="600" fill="#141413">≈ 1 admitted student for every 13 applicants</text>
+  <line x1="90" y1="614" x2="1110" y2="614" stroke="#ded7ca" stroke-width="1"/>
+  <text x="90" y="640" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" letter-spacing="2.6" fill="#857e72">ADMITINDEX · U.S. ADMISSIONS ARCHIVE</text>
+  <text x="1110" y="640" text-anchor="end" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" font-weight="500" fill="#857e72">admitindex.online</text>
+</svg>

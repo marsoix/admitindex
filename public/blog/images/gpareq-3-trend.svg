@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img">
+  <defs>
+    <radialGradient id="vg" cx="46%" cy="38%" r="82%">
+      <stop offset="0%" stop-color="#fdfcfa"/><stop offset="100%" stop-color="#f4f0e8"/>
+    </radialGradient>
+    <pattern id="grain" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#c9c0b0" opacity="0.28"/>
+    </pattern>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#57534b"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="675" fill="#faf8f5"/>
+  <rect width="1200" height="675" fill="url(#vg)"/>
+  <rect width="1200" height="675" fill="url(#grain)"/>
+  <rect x="26" y="26" width="1148" height="623" fill="none" stroke="#ded7ca" stroke-width="1.5"/>
+  <text x="90" y="80" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" letter-spacing="3.4" fill="#857e72">THE TREND EFFECT</text>
+  <text x="90" y="142" font-family="'Newsreader', Georgia, 'Times New Roman', serif" font-size="46" font-weight="500" letter-spacing="-0.8" fill="#141413">Rising grades tell a story</text>
+  
+  <line x1="90" y1="166" x2="1110" y2="166" stroke="#ded7ca" stroke-width="1.2"/>
+  <line x1="250" y1="440" x2="1010" y2="440" stroke="#ded7ca" stroke-width="1.2" stroke-dasharray="3 7"/><text x="236" y="445" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" font-weight="500" fill="#857e72" text-anchor="end">3.0</text><line x1="250" y1="356" x2="1010" y2="356" stroke="#ded7ca" stroke-width="1.2" stroke-dasharray="3 7"/><text x="236" y="361" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" font-weight="500" fill="#857e72" text-anchor="end">3.5</text><line x1="250" y1="272" x2="1010" y2="272" stroke="#ded7ca" stroke-width="1.2" stroke-dasharray="3 7"/><text x="236" y="277" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" font-weight="500" fill="#857e72" text-anchor="end">4.0</text><line x1="244" y1="524" x2="1010" y2="524" stroke="#c9c0b0" stroke-width="1.5"/><path d="M 260 456.8 L 500 423.2 L 740 372.8 L 980 339.2 L 980 524 L 260 524 Z" fill="#e7eee9" opacity="0.75"/><path d="M 260 456.8 L 500 423.2 L 740 372.8 L 980 339.2" fill="none" stroke="#1b4332" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="260" cy="456.8" r="10" fill="#1b4332" stroke="#faf8f5" stroke-width="3"/><text x="260" y="434.8" font-family="'Newsreader', Georgia, 'Times New Roman', serif" font-size="30" font-weight="500" fill="#141413" text-anchor="middle">2.9</text><text x="260" y="560" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="18" font-weight="500" fill="#57534b" text-anchor="middle">Freshman</text><circle cx="500" cy="423.2" r="10" fill="#1b4332" stroke="#faf8f5" stroke-width="3"/><text x="500" y="401.2" font-family="'Newsreader', Georgia, 'Times New Roman', serif" font-size="30" font-weight="500" fill="#141413" text-anchor="middle">3.1</text><text x="500" y="560" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="18" font-weight="500" fill="#57534b" text-anchor="middle">Sophomore</text><circle cx="740" cy="372.8" r="10" fill="#1b4332" stroke="#faf8f5" stroke-width="3"/><text x="740" y="350.8" font-family="'Newsreader', Georgia, 'Times New Roman', serif" font-size="30" font-weight="500" fill="#141413" text-anchor="middle">3.4</text><text x="740" y="560" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="18" font-weight="500" fill="#57534b" text-anchor="middle">Junior</text><circle cx="980" cy="339.2" r="10" fill="#1b4332" stroke="#faf8f5" stroke-width="3"/><text x="980" y="317.2" font-family="'Newsreader', Georgia, 'Times New Roman', serif" font-size="30" font-weight="500" fill="#141413" text-anchor="middle">3.6</text><text x="980" y="560" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="18" font-weight="500" fill="#57534b" text-anchor="middle">Senior</text><text x="600" y="594" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" font-weight="500" fill="#857e72" text-anchor="middle">Trajectory: a rising line signals readiness to do college work.</text>
+  <line x1="90" y1="614" x2="1110" y2="614" stroke="#ded7ca" stroke-width="1"/>
+  <text x="90" y="640" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" letter-spacing="2.6" fill="#857e72">ADMITINDEX · U.S. ADMISSIONS ARCHIVE</text>
+  <text x="1110" y="640" text-anchor="end" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" font-weight="500" fill="#857e72">admitindex.online</text>
+</svg>
